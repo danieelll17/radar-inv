@@ -1,25 +1,39 @@
-# 🎈 Blank app template
 
-A simple Streamlit app template for you to modify!
+# Radar de Investimentos V1
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+Protótipo educacional de um filtro de ações e FIIs com nota de 0 a 100.
 
-### How to run it on your own machine
+## Atenção
+Os dados desta versão são SIMULADOS. Não use as notas para tomar decisões de investimento.
 
-Prerequisite: install `uv` if you don't already have it.
+## Arquivos
+- `app.py` — aplicativo Streamlit
+- `ativos_demo.csv` — base simulada
+- `requirements.txt` — dependências
 
-```
-$ curl -LsSf https://astral.sh/uv/install.sh | sh
-```
+## Rodar no computador (opcional)
+1. Instale Python.
+2. Abra o terminal dentro desta pasta.
+3. Rode:
+   `pip install -r requirements.txt`
+4. Depois:
+   `streamlit run app.py`
 
-1. Sync the dependencies
+## Publicar no Streamlit Community Cloud
+1. Crie um repositório no GitHub.
+2. Envie os três arquivos acima.
+3. Entre em https://share.streamlit.io usando sua conta GitHub.
+4. Clique em Create app.
+5. Escolha o repositório.
+6. Main file path: `app.py`
+7. Clique em Deploy.
 
-   ```
-   $ uv sync
-   ```
-
-2. Run the app
-
-   ```
-   $ uv run streamlit run streamlit_app.py
-   ```
+## Próximas evoluções sugeridas
+- Dados reais de ações e FIIs
+- Histórico de múltiplos
+- Perfis com pesos ajustáveis
+- Favoritos
+- Alertas
+- Carteira
+- Comparação entre ativos
+- Cenário macroeconômico
