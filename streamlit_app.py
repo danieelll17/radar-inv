@@ -1,6 +1,5 @@
-import streamlit as st
+# O Streamlit Community Cloud abre este arquivo.
+# Ele apenas executa o app principal (app.py) a cada atualização da página.
+import runpy
 
-st.title("🎈 My new app")
-st.write(
-    "Let's start building! For help and inspiration, head over to [docs.streamlit.io](https://docs.streamlit.io/)."
-)
+runpy.run_path("app.py", run_name="__main__")
