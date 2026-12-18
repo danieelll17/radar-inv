@@ -1,336 +1,297 @@
+"""Radar de Investimentos, versão 2: dados reais da CVM e cotação do Yahoo Finance."""
+import json
+import math
+import urllib.request
+from pathlib import Path
 
-import streamlit as st
 import pandas as pd
-import numpy as np
+import streamlit as st
 
-st.set_page_config(
-    page_title="Radar de Investimentos",
-    page_icon="📡",
-    layout="wide",
-)
+st.set_page_config(page_title="Radar de Investimentos", page_icon="📡", layout="wide")
 
-# -----------------------------
-# Utilidades
-# -----------------------------
-def clamp(value, low=0, high=100):
-    return max(low, min(high, value))
+PASTA_DADOS = Path(__file__).parent / "dados"
+VERDE, LARANJA, VERMELHO, CINZA = "🟢", "🟠", "🔴", "⚪"
+MARGEM_MINIMA = 0.20   # margem de segurança exigida sobre o preço teto
+PL_CONSERVADOR = 8     # P/L usado no preço teto conservador
+ANOS_CICLO = 5         # anos usados na média do ciclo
 
-def score_higher(value, bad, good):
-    """Quanto maior, melhor."""
-    if good == bad:
-        return 50
-    return clamp((value - bad) / (good - bad) * 100)
 
-def score_lower(value, good, bad):
-    """Quanto menor, melhor."""
-    if bad == good:
-        return 50
-    return clamp((bad - value) / (bad - good) * 100)
-
-def fmt_num(v, suffix="", decimals=1):
-    if pd.isna(v):
+# ------------------------------------------------------------------ formatação
+def br(v, casas=2):
+    if v is None or (isinstance(v, float) and (math.isnan(v) or math.isinf(v))):
         return "—"
-    return f"{v:.{decimals}f}{suffix}"
+    s = f"{v:,.{casas}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".")
 
-@st.cache_data
-def load_data():
-    return pd.read_csv("ativos_demo.csv")
 
-def calc_action_score(row):
-    # Qualidade
-    roic = score_higher(row["roic"], 5, 20)
-    roe = score_higher(row["roe"], 5, 22)
-    margem = score_higher(row["margem_liq"], 3, 20)
-    crescimento = score_higher(row["crescimento_lucro_5a"], -5, 15)
-    qualidade = np.mean([roic, roe, margem, crescimento])
+def rs(v, casas=2):
+    return "—" if v is None else f"R$ {br(v, casas)}"
 
-    # Valuation
-    pl = score_lower(row["pl"], 8, 22)
-    pvp = score_lower(row["pvp"], 1.2, 4.0)
-    evebitda = score_lower(row["ev_ebitda"], 5, 14)
-    desconto = score_higher(row["desconto_ref_pct"], 0, 35)
-    valuation = np.mean([pl, pvp, evebitda, desconto])
 
-    # Risco
-    divida = score_lower(row["divida_ebitda"], 0.5, 3.5)
-    consistencia = score_higher(row["consistencia"], 50, 100)
-    risco = np.mean([divida, consistencia])
+def mi(v_mil):
+    """Valor em R$ mil -> texto em milhões ou bilhões."""
+    if v_mil is None:
+        return "—"
+    v = v_mil / 1000
+    return f"R$ {br(v / 1000, 2)} bi" if abs(v) >= 1000 else f"R$ {br(v, 1)} mi"
 
-    # Renda
-    dy = score_higher(row["dy"], 2, 10)
-    payout = 100 if 25 <= row["payout"] <= 75 else 60 if 10 <= row["payout"] <= 90 else 30
-    renda = np.mean([dy, payout])
 
-    final = 0.35*qualidade + 0.30*valuation + 0.20*risco + 0.15*renda
-    return qualidade, valuation, risco, renda, final
+def pct(v, casas=1):
+    return "—" if v is None else f"{br(v * 100, casas)}%"
 
-def calc_fii_score(row):
-    # Qualidade
-    vacancia = score_lower(row["vacancia"], 3, 18)
-    diversificacao = score_higher(row["diversificacao"], 45, 95)
-    consistencia = score_higher(row["consistencia"], 50, 100)
-    qualidade = np.mean([vacancia, diversificacao, consistencia])
 
-    # Valuation
-    pvp = score_lower(row["pvp"], 0.85, 1.15)
-    desconto = score_higher(row["desconto_ref_pct"], 0, 20)
-    valuation = np.mean([pvp, desconto])
+def div(a, b):
+    try:
+        return a / b if b else None
+    except TypeError:
+        return None
 
-    # Risco
-    alavancagem = score_lower(row["alavancagem"], 5, 30)
-    risco = np.mean([alavancagem, consistencia])
 
-    # Renda
-    dy = score_higher(row["dy"], 6, 13)
-    renda = np.mean([dy, consistencia])
+# ------------------------------------------------------------------ dados
+@st.cache_data(ttl=3600)
+def carregar():
+    out = {}
+    for p in sorted(PASTA_DADOS.glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        out[d["ticker"]] = d
+    return out
 
-    final = 0.30*qualidade + 0.30*valuation + 0.20*risco + 0.20*renda
-    return qualidade, valuation, risco, renda, final
 
-def score_dataset(df):
-    rows = []
-    for _, row in df.iterrows():
-        if row["tipo"] == "Ação":
-            q, v, r, y, f = calc_action_score(row)
-        else:
-            q, v, r, y, f = calc_fii_score(row)
-        rows.append({
-            **row.to_dict(),
-            "qualidade": q,
-            "valuation": v,
-            "risco": r,
-            "renda": y,
-            "nota": f
+@st.cache_data(ttl=900)
+def preco_ao_vivo(ticker):
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}.SA?range=1d&interval=1d"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            meta = json.load(r)["chart"]["result"][0]["meta"]
+        return meta["regularMarketPrice"], "agora (Yahoo Finance, até 15 min de atraso)"
+    except Exception:
+        return None, None
+
+
+# ------------------------------------------------------------------ análise
+def analisar(d, preco, dy_desejado):
+    anual = d["anual"]
+    t = d["ultimos_12m"]
+    b = d["balanco_atual"]
+    n = d["acoes_equivalentes_classe"]  # ações equivalentes à classe negociada
+    ciclo = anual[-ANOS_CICLO:]
+
+    lpa = t["lucro"] * 1000 / n
+    vpa = b["patrimonio"] * 1000 / n
+    lucro_medio = sorted(a["lucro"] for a in ciclo)[len(ciclo) // 2]  # mediana: menos afetada por anos de pico
+    lpa_medio = lucro_medio * 1000 / n
+    ebitda = t["ebit"] + t["depreciacao"]
+    divida_liq = b["divida_bruta"] - b["caixa"]
+    roes = [div(a["lucro"], a["patrimonio"]) for a in ciclo if a["patrimonio"]]
+    roe_medio = sum(roes) / len(roes) if roes else None
+    payouts = div(sum(a["dividendos_pagos"] for a in ciclo), sum(a["lucro"] for a in ciclo))
+    payout_medio = min(payouts, 1.0) if payouts else None  # acima de 100% não se sustenta
+
+    ind = {
+        "preco": preco,
+        "lpa": lpa,
+        "vpa": vpa,
+        "lpa_medio": lpa_medio,
+        "pl": div(preco, lpa) if lpa > 0 else None,
+        "pl_medio": div(preco, lpa_medio) if lpa_medio > 0 else None,
+        "pvp": div(preco, vpa),
+        "roe": div(t["lucro"], b["patrimonio"]),
+        "roe_medio": roe_medio,
+        "margem": div(t["lucro"], t["receita"]),
+        "ebitda": ebitda,
+        "divida_liq": divida_liq,
+        "dl_ebitda": div(divida_liq, ebitda) if ebitda > 0 else None,
+        "fcl": t["caixa_operacional"] - t["capex"],
+        "lucro_vs_ciclo": div(t["lucro"], lucro_medio),
+        "payout_medio": payout_medio,
+    }
+
+    # Preços teto: cada método com o lucro de hoje e com o lucro médio do ciclo
+    def graham(l):
+        return math.sqrt(22.5 * l * vpa) if l > 0 and vpa > 0 else None
+
+    def projetivo(l):
+        return l * payout_medio / (dy_desejado / 100) if l > 0 and payout_medio else None
+
+    metodos = [
+        ("Graham", graham(lpa), graham(lpa_medio), "√(22,5 × LPA × VPA)"),
+        (f"P/L de {PL_CONSERVADOR}x", lpa * PL_CONSERVADOR if lpa > 0 else None, lpa_medio * PL_CONSERVADOR if lpa_medio > 0 else None, f"LPA × {PL_CONSERVADOR}"),
+        (f"Projetivo (yield {dy_desejado}%)", projetivo(lpa), projetivo(lpa_medio), f"LPA × payout médio ({pct(payout_medio, 0)}) ÷ {dy_desejado}%"),
+    ]
+    tetos = []
+    for nome, atual, medio, formula in metodos:
+        tetos.append({
+            "Método": nome,
+            "Fórmula": formula,
+            "Teto com lucro atual": atual,
+            "Margem (lucro atual)": div(atual - preco, atual) if atual else None,
+            "Teto com lucro típico do ciclo": medio,
+            "Margem (lucro típico)": div(medio - preco, medio) if medio else None,
         })
-    return pd.DataFrame(rows)
 
-df = score_dataset(load_data())
+    # Alertas de lucro fora do normal
+    alertas = []
+    ir_ef = div(-t["ir"], t["lucro_antes_ir"])
+    if ir_ef is not None and t["lucro_antes_ir"] > 0 and (ir_ef < 0.15 or ir_ef > 0.45):
+        alertas.append(f"Imposto de renda de {pct(ir_ef, 0)} sobre o lucro nos últimos 12 meses, fora do normal (cerca de 25% a 34%). Pode haver efeito não recorrente: conferir o release.")
+    if t["ebit"] > 0 and div(t["outras_receitas_oper"], t["ebit"]) and div(t["outras_receitas_oper"], t["ebit"]) > 0.30:
+        alertas.append("Outras receitas operacionais pesam mais de 30% do lucro operacional. Pode ser ganho de uma vez só: conferir o release.")
+    if len(anual) >= 2:
+        a1, a0 = anual[-1], anual[-2]
+        cres_l, cres_r = div(a1["lucro"] - a0["lucro"], abs(a0["lucro"])), div(a1["receita"] - a0["receita"], a0["receita"])
+        if cres_l is not None and cres_r is not None and cres_l > cres_r + 0.5:
+            alertas.append(f"Em {a1['ano']} o lucro subiu {pct(cres_l, 0)} e a receita só {pct(cres_r, 0)}. Pode haver efeito não recorrente.")
+    if t.get("lucro_ultimo_trimestre") is not None and t["lucro_ultimo_trimestre"] < 0:
+        alertas.append(f"O último trimestre ({d['referencia_12m']}) teve prejuízo de {mi(-t['lucro_ultimo_trimestre'])}.")
 
-# -----------------------------
-# Cabeçalho
-# -----------------------------
+    # Checklist
+    lucros_pos = all(a["lucro"] > 0 for a in ciclo)
+    bom_roe = roe_medio is not None and roe_medio >= 0.12
+    c1 = VERDE if lucros_pos and bom_roe else LARANJA if (lucros_pos or bom_roe) else VERMELHO
+    if ind["dl_ebitda"] is None:
+        c2 = VERMELHO if ebitda <= 0 else VERDE
+    else:
+        c2 = VERDE if ind["dl_ebitda"] <= 2 else LARANJA if ind["dl_ebitda"] <= 3 else VERMELHO
+    ok_atual = any(x["Margem (lucro atual)"] is not None and x["Margem (lucro atual)"] >= MARGEM_MINIMA for x in tetos)
+    ok_medio = any(x["Margem (lucro típico)"] is not None and x["Margem (lucro típico)"] >= MARGEM_MINIMA for x in tetos)
+    c5 = VERDE if ok_atual and ok_medio else LARANJA if ok_medio else VERMELHO
+
+    preco_hist = [h["fechamento"] for h in d["mercado"]["historico_mensal"]]
+    var_12m = div(preco - preco_hist[-13], preco_hist[-13]) if len(preco_hist) >= 13 else None
+
+    checklist = [
+        (1, "O negócio é bom há anos", c1,
+         f"Lucro positivo em {sum(a['lucro'] > 0 for a in ciclo)} dos últimos {len(ciclo)} anos; ROE médio de {pct(roe_medio, 0)} (regra: 12% ou mais)."),
+        (2, "O balanço aguenta uma crise", c2,
+         f"Dívida líquida de {mi(divida_liq)}, {br(ind['dl_ebitda'], 2)}x o EBITDA de 12 meses (verde até 2x, laranja até 3x)."
+         if ind["dl_ebitda"] is not None else f"Dívida líquida de {mi(divida_liq)}."),
+        (3, "A gestão trata bem o acionista", CINZA,
+         f"Sua avaliação. Fatos: {mi(t['dividendos_pagos'])} em dividendos e {mi(t['recompra'])} em recompra de ações nos últimos 12 meses; "
+         f"a empresa distribuiu em média {pct(payouts, 0)} do lucro nos últimos {len(ciclo)} anos."),
+        (4, "O motivo da queda é passageiro", CINZA,
+         f"Sua avaliação. Fatos: ação {pct(var_12m, 0)} em 12 meses; lucro de 12 meses é {pct(ind['lucro_vs_ciclo'], 0)} do lucro típico do ciclo"
+         + (f"; último trimestre com {'prejuízo' if t['lucro_ultimo_trimestre'] < 0 else 'lucro'} de {mi(abs(t['lucro_ultimo_trimestre']))}." if t.get("lucro_ultimo_trimestre") is not None else ".")),
+        (5, "O preço tem margem de segurança", c5,
+         "Barata com o lucro atual e com o lucro típico do ciclo." if c5 == VERDE else
+         "Barata só se o lucro voltar ao nível típico do ciclo; com o lucro de hoje, não." if c5 == LARANJA else
+         "Não há margem de 20% em nenhum preço teto."),
+    ]
+    auto = [c1, c2, c5]
+    geral = VERMELHO if VERMELHO in auto else VERDE if all(c == VERDE for c in auto) else LARANJA
+    return ind, tetos, alertas, checklist, geral, var_12m
+
+
+TEXTO_GERAL = {
+    VERDE: "Passa no filtro: negócio bom, balanço folgado e preço com margem.",
+    LARANJA: "Atenção: passa em parte do filtro. Veja abaixo o que falta.",
+    VERMELHO: "Não passa no filtro hoje.",
+}
+
+# ------------------------------------------------------------------ tela
+dados = carregar()
+if not dados:
+    st.error("Nenhum dado encontrado na pasta dados/. Rode atualizar_dados.py.")
+    st.stop()
+
 st.title("📡 Radar de Investimentos")
-st.caption("Protótipo V1 • Ações + FIIs • Ranking fundamentalista e de desconto")
+st.caption("Balanços oficiais da CVM e cotação do Yahoo Finance. Ferramenta de análise, não recomendação de compra.")
 
-st.warning(
-    "⚠️ **DADOS SIMULADOS PARA DEMONSTRAÇÃO.** "
-    "Este protótipo não usa cotações atuais e não constitui recomendação de investimento."
-)
+dy = st.radio("Dividend yield desejado (preço teto projetivo)", [6, 8, 10], index=0, horizontal=True, format_func=lambda x: f"{x}%")
 
-# -----------------------------
-# Sidebar / filtros
-# -----------------------------
-with st.sidebar:
-    st.header("🔎 Filtros")
-    tipos = st.multiselect(
-        "Tipo de ativo",
-        ["Ação", "FII"],
-        default=["Ação", "FII"]
-    )
-    nota_min = st.slider("Nota mínima", 0, 100, 60)
-    desconto_min = st.slider("Desconto de referência mínimo", -20, 50, 0, format="%d%%")
-    dy_min = st.slider("Dividend Yield mínimo", 0.0, 15.0, 0.0, step=0.5, format="%.1f%%")
+# Lista de ações acompanhadas
+linhas, analises = [], {}
+for tk, d in dados.items():
+    p_vivo, origem = preco_ao_vivo(tk)
+    preco = p_vivo or d["mercado"]["preco"]
+    origem = origem or f"fechamento de {d['mercado']['data_preco']} (cotação ao vivo indisponível)"
+    res = analisar(d, preco, dy)
+    analises[tk] = (d, preco, origem, res)
+    ind, tetos, alertas, checklist, geral, var_12m = res
+    linhas.append({
+        "Situação": geral,
+        "Ação": tk,
+        "Empresa": d["nome"],
+        "Cotação": rs(preco),
+        "P/L (12m)": br(ind["pl"], 1) + "x" if ind["pl"] else "prejuízo",
+        "P/VP": br(ind["pvp"], 2),
+        "Alertas": len(alertas),
+    })
 
-    st.divider()
-    st.subheader("Perfil")
-    perfil = st.selectbox(
-        "Prioridade visual",
-        ["Equilibrado", "Valor", "Dividendos", "Qualidade"]
-    )
-    st.caption("Na V1 o perfil reorganiza a visualização; na próxima versão ele poderá alterar os pesos da nota.")
+st.subheader("Ações acompanhadas")
+st.dataframe(pd.DataFrame(linhas), hide_index=True, width="stretch")
 
-filtered = df[
-    (df["tipo"].isin(tipos)) &
-    (df["nota"] >= nota_min) &
-    (df["desconto_ref_pct"] >= desconto_min) &
-    (df["dy"] >= dy_min)
-].copy()
-
-if perfil == "Valor":
-    filtered = filtered.sort_values(["valuation", "nota"], ascending=False)
-elif perfil == "Dividendos":
-    filtered = filtered.sort_values(["renda", "nota"], ascending=False)
-elif perfil == "Qualidade":
-    filtered = filtered.sort_values(["qualidade", "nota"], ascending=False)
-else:
-    filtered = filtered.sort_values("nota", ascending=False)
-
-# -----------------------------
-# KPIs
-# -----------------------------
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Ativos encontrados", len(filtered))
-c2.metric("Nota média", f"{filtered['nota'].mean():.0f}/100" if len(filtered) else "—")
-c3.metric("Maior nota", f"{filtered['nota'].max():.0f}/100" if len(filtered) else "—")
-c4.metric("DY médio", f"{filtered['dy'].mean():.1f}%" if len(filtered) else "—")
-
-tab1, tab2, tab3 = st.tabs(["🏆 Ranking", "🔬 Analisar ativo", "ℹ️ Como funciona"])
-
-# -----------------------------
-# Ranking
-# -----------------------------
-with tab1:
-    st.subheader("Ranking de oportunidades")
-    if filtered.empty:
-        st.info("Nenhum ativo atende aos filtros atuais.")
-    else:
-        show = filtered[[
-            "ticker", "nome", "tipo", "setor", "nota",
-            "qualidade", "valuation", "risco", "renda",
-            "desconto_ref_pct", "dy"
-        ]].copy()
-
-        show = show.rename(columns={
-            "ticker": "Ticker",
-            "nome": "Nome",
-            "tipo": "Tipo",
-            "setor": "Setor",
-            "nota": "Nota",
-            "qualidade": "Qualidade",
-            "valuation": "Preço/Valuation",
-            "risco": "Risco",
-            "renda": "Renda",
-            "desconto_ref_pct": "Desconto ref. %",
-            "dy": "DY %"
-        })
-
-        for col in ["Nota", "Qualidade", "Preço/Valuation", "Risco", "Renda", "Desconto ref. %", "DY %"]:
-            show[col] = show[col].round(1)
-
-        st.dataframe(
-            show,
-            use_container_width=True,
-            hide_index=True,
-            column_config={
-                "Nota": st.column_config.ProgressColumn("Nota", min_value=0, max_value=100, format="%.0f"),
-                "Qualidade": st.column_config.ProgressColumn("Qualidade", min_value=0, max_value=100, format="%.0f"),
-                "Preço/Valuation": st.column_config.ProgressColumn("Valuation", min_value=0, max_value=100, format="%.0f"),
-            }
-        )
-
-        st.subheader("Top 10 por nota")
-        chart = filtered.head(10).set_index("ticker")[["nota", "qualidade", "valuation"]]
-        st.bar_chart(chart)
-
-# -----------------------------
-# Detalhe
-# -----------------------------
-with tab2:
-    if df.empty:
-        st.info("Sem dados.")
-    else:
-        ticker = st.selectbox("Escolha o ativo", df.sort_values("ticker")["ticker"].tolist())
-        row = df[df["ticker"] == ticker].iloc[0]
-
-        st.subheader(f"{row['ticker']} — {row['nome']}")
-        st.caption(f"{row['tipo']} • {row['setor']}")
-
-        a, b, c, d, e = st.columns(5)
-        a.metric("Nota geral", f"{row['nota']:.0f}/100")
-        b.metric("Qualidade", f"{row['qualidade']:.0f}/100")
-        c.metric("Valuation", f"{row['valuation']:.0f}/100")
-        d.metric("Risco", f"{row['risco']:.0f}/100")
-        e.metric("Renda", f"{row['renda']:.0f}/100")
-
-        st.progress(int(row["nota"]))
-
-        if row["nota"] >= 80:
-            st.success("🟢 Forte no radar pelos critérios desta versão.")
-        elif row["nota"] >= 65:
-            st.info("🟡 Interessante, mas merece análise adicional.")
-        else:
-            st.error("🔴 Pontuação baixa pelos critérios desta versão.")
-
-        st.markdown("#### Indicadores")
-        if row["tipo"] == "Ação":
-            dados = pd.DataFrame({
-                "Indicador": [
-                    "P/L", "P/VP", "EV/EBITDA", "ROIC", "ROE",
-                    "Margem líquida", "Dívida líquida/EBITDA",
-                    "Crescimento do lucro (5a)", "DY", "Payout",
-                    "Desconto de referência"
-                ],
-                "Valor": [
-                    fmt_num(row["pl"], "x"),
-                    fmt_num(row["pvp"], "x"),
-                    fmt_num(row["ev_ebitda"], "x"),
-                    fmt_num(row["roic"], "%"),
-                    fmt_num(row["roe"], "%"),
-                    fmt_num(row["margem_liq"], "%"),
-                    fmt_num(row["divida_ebitda"], "x"),
-                    fmt_num(row["crescimento_lucro_5a"], "%"),
-                    fmt_num(row["dy"], "%"),
-                    fmt_num(row["payout"], "%"),
-                    fmt_num(row["desconto_ref_pct"], "%"),
-                ]
-            })
-        else:
-            dados = pd.DataFrame({
-                "Indicador": [
-                    "P/VP", "DY", "Vacância", "Alavancagem",
-                    "Diversificação", "Consistência", "Desconto de referência"
-                ],
-                "Valor": [
-                    fmt_num(row["pvp"], "x"),
-                    fmt_num(row["dy"], "%"),
-                    fmt_num(row["vacancia"], "%"),
-                    fmt_num(row["alavancagem"], "%"),
-                    fmt_num(row["diversificacao"], "/100"),
-                    fmt_num(row["consistencia"], "/100"),
-                    fmt_num(row["desconto_ref_pct"], "%"),
-                ]
-            })
-
-        st.dataframe(dados, use_container_width=True, hide_index=True)
-
-        st.markdown("#### Leitura rápida")
-        motivos = []
-        alertas = []
-
-        if row["qualidade"] >= 75:
-            motivos.append("boa pontuação de qualidade")
-        if row["valuation"] >= 75:
-            motivos.append("valuation atraente pelos critérios do protótipo")
-        if row["renda"] >= 75:
-            motivos.append("boa pontuação de renda")
-        if row["risco"] < 55:
-            alertas.append("risco acima do desejável")
-        if row["desconto_ref_pct"] < 0:
-            alertas.append("negocia acima da referência usada na demonstração")
-        if row["tipo"] == "Ação" and row["divida_ebitda"] > 2.5:
-            alertas.append("endividamento elevado")
-        if row["tipo"] == "FII" and row["vacancia"] > 12:
-            alertas.append("vacância elevada")
-
-        if motivos:
-            st.write("**Pontos positivos:** " + "; ".join(motivos) + ".")
-        if alertas:
-            st.write("**Pontos de atenção:** " + "; ".join(alertas) + ".")
-        if not motivos and not alertas:
-            st.write("O ativo ficou em uma faixa intermediária nos critérios simulados.")
-
-# -----------------------------
-# Explicação
-# -----------------------------
-with tab3:
-    st.subheader("Como a nota é calculada")
-    st.markdown(
-        """
-        O protótipo separa a análise em quatro blocos:
-
-        - **Qualidade:** rentabilidade, margens, crescimento e consistência.
-        - **Valuation:** múltiplos e desconto em relação a uma referência.
-        - **Risco:** endividamento/alavancagem e estabilidade.
-        - **Renda:** dividend yield e sustentabilidade dos pagamentos.
-
-        **Pesos da V1:**
-        - Ações: Qualidade 35% • Valuation 30% • Risco 20% • Renda 15%.
-        - FIIs: Qualidade 30% • Valuation 30% • Risco 20% • Renda 20%.
-
-        A nota serve como **triagem**, não como recomendação de compra.
-        Na próxima etapa, os dados simulados poderão ser substituídos por fontes reais e atualizadas.
-        """
-    )
+tk = st.selectbox("Abrir relatório de", list(analises), format_func=lambda x: f"{x} · {dados[x]['nome']}")
+d, preco, origem, (ind, tetos, alertas, checklist, geral, var_12m) = analises[tk]
 
 st.divider()
-st.caption("Radar de Investimentos V1 • Protótipo educacional • Dados simulados")
+st.header(f"{geral} {tk} · {d['nome']}")
+st.caption(f"{d['setor']} · balanço até {d['referencia_12m']} · cotação: {origem} · dados atualizados em {d['atualizado_em']}")
+st.markdown(f"**{TEXTO_GERAL[geral]}**")
+
+# Checklist
+st.subheader("Checklist do investidor")
+st.caption("Na ordem de importância. ⚪ = item que depende da sua avaliação; o app mostra os fatos.")
+for num_, item, cor, porque in checklist:
+    st.markdown(f"{cor} **{num_}. {item}**  \n{porque}")
+
+if alertas:
+    st.subheader("⚠️ Alertas")
+    for a in alertas:
+        st.warning(a)
+
+# Indicadores
+st.subheader("Indicadores")
+c = st.columns(3)
+c[0].metric("Cotação", rs(preco), pct(var_12m, 0) + " em 12 meses" if var_12m is not None else None)
+c[1].metric("P/L (lucro de 12 meses)", br(ind["pl"], 1) + "x" if ind["pl"] else "prejuízo")
+c[2].metric("P/L (lucro típico do ciclo)", br(ind["pl_medio"], 1) + "x" if ind["pl_medio"] else "—")
+c = st.columns(3)
+c[0].metric("P/VP", br(ind["pvp"], 2))
+c[1].metric("ROE 12 meses", pct(ind["roe"]), f"média de {ANOS_CICLO} anos {pct(ind['roe_medio'], 0)}", delta_color="off")
+c[2].metric("Dívida líquida / EBITDA", br(ind["dl_ebitda"], 2) + "x" if ind["dl_ebitda"] is not None else "—")
+c = st.columns(3)
+c[0].metric("Margem líquida 12 meses", pct(ind["margem"]))
+c[1].metric("Fluxo de caixa livre 12 meses", mi(ind["fcl"]))
+c[2].metric("Lucro por ação (12m / típico)", f"{rs(ind['lpa'])} / {rs(ind['lpa_medio'])}")
+
+# Ciclo
+st.subheader("Ciclo do lucro")
+serie = pd.DataFrame(
+    [{"Período": str(a["ano"]), "Lucro (R$ mi)": a["lucro"] / 1000} for a in d["anual"]]
+    + [{"Período": f"12m até {d['referencia_12m'][:7]}", "Lucro (R$ mi)": d["ultimos_12m"]["lucro"] / 1000}]
+).set_index("Período")
+st.bar_chart(serie)
+st.caption(
+    f"Lucro dos últimos 12 meses: {mi(d['ultimos_12m']['lucro'])}, ou {pct(ind['lucro_vs_ciclo'], 0)} do lucro típico do ciclo "
+    f"({mi(ind['lpa_medio'] * d['acoes_equivalentes_classe'] / 1000)}, a mediana dos últimos {ANOS_CICLO} anos; a mediana ignora os anos de pico). "
+    "Em empresa cíclica, o preço teto muda muito conforme o lucro usado."
+)
+
+# Preço teto
+st.subheader("Preço teto")
+tab = pd.DataFrame(tetos)
+for col in ("Teto com lucro atual", "Teto com lucro típico do ciclo"):
+    tab[col] = tab[col].map(lambda v: rs(v) if v else "não se aplica")
+for col in ("Margem (lucro atual)", "Margem (lucro típico)"):
+    tab[col] = tab[col].map(lambda v: (VERDE if v >= MARGEM_MINIMA else LARANJA if v >= 0 else VERMELHO) + " " + pct(v, 0) if v is not None else "—")
+st.dataframe(tab, hide_index=True, width="stretch")
+st.caption(
+    f"Margem = quanto a cotação ({rs(preco)}) está abaixo do teto; o filtro pede pelo menos {pct(MARGEM_MINIMA, 0)}. "
+    "As fórmulas servem para filtrar, não dizem o preço certo. O projetivo supõe que a empresa mantenha o payout médio dos últimos anos."
+)
+
+st.subheader("Cotação mensal")
+hist = pd.DataFrame(d["mercado"]["historico_mensal"])
+if not hist.empty:
+    st.line_chart(hist.set_index("data")["fechamento"])
+
+with st.expander("Dados usados e fontes"):
+    tabela = pd.DataFrame(d["anual"])[["ano", "receita", "ebit", "lucro", "dividendos_pagos", "capex", "caixa", "divida_bruta", "patrimonio"]]
+    tabela.columns = ["Ano", "Receita", "EBIT", "Lucro", "Dividendos pagos", "Investimentos", "Caixa", "Dívida bruta", "Patrimônio"]
+    st.dataframe(tabela.set_index("Ano").map(mi), width="stretch")
+    st.markdown(
+        f"Fonte: {d['fonte']}. Valores consolidados, lucro dos acionistas controladores. "
+        f"Lucro e patrimônio por ação calculados com {br(d['acoes_equivalentes_classe'] / 1e6, 1)} milhões de ações equivalentes à classe {d['classe']} "
+        "(lucro do último ano ÷ lucro por ação oficial da classe)."
+    )

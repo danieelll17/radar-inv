@@ -1,0 +1,652 @@
+{
+ "ticker": "UNIP3",
+ "nome": "Unipar Carbocloro",
+ "setor": "Químico (cloro, soda e PVC)",
+ "classe": "ON",
+ "cnpj": "33.958.695/0001-78",
+ "valores_em": "R$ mil",
+ "anual": [
+  {
+   "receita": 3868223.0,
+   "ebit": 748520.0,
+   "resultado_financeiro": -147363.0,
+   "lucro_antes_ir": 601157.0,
+   "ir": -230942.0,
+   "outras_receitas_oper": 7306.0,
+   "lucro": 367666.0,
+   "lpa_classe": 3.6197,
+   "depreciacao": 197951.0,
+   "caixa_operacional": 1068636.0,
+   "capex": 132264.0,
+   "dividendos_pagos": 110562.0,
+   "recompra": 144201.0,
+   "ativo_total": 4508297.0,
+   "caixa": 1113760.0,
+   "divida_bruta": 713540.0,
+   "patrimonio": 1725007.0,
+   "ano": 2020
+  },
+  {
+   "receita": 6289369.0,
+   "ebit": 2944488.0,
+   "resultado_financeiro": 90835.0,
+   "lucro_antes_ir": 3035323.0,
+   "ir": -1031490.0,
+   "outras_receitas_oper": 453305.0,
+   "lucro": 1984764.0,
+   "lpa_classe": 19.7405,
+   "depreciacao": 219353.0,
+   "caixa_operacional": 2289901.0,
+   "capex": 266310.0,
+   "dividendos_pagos": 1365042.0,
+   "recompra": 248.0,
+   "ativo_total": 6248208.0,
+   "caixa": 1622449.0,
+   "divida_bruta": 1474829.0,
+   "patrimonio": 2288743.0,
+   "ano": 2021
+  },
+  {
+   "receita": 7270406.0,
+   "ebit": 2380258.0,
+   "resultado_financeiro": -328268.0,
+   "lucro_antes_ir": 2051990.0,
+   "ir": -717687.0,
+   "outras_receitas_oper": -32307.0,
+   "lucro": 1325921.0,
+   "lpa_classe": 12.3458,
+   "depreciacao": 247294.0,
+   "caixa_operacional": 2036327.0,
+   "capex": 268492.0,
+   "dividendos_pagos": 1355350.0,
+   "recompra": 43824.0,
+   "ativo_total": 5994445.0,
+   "caixa": 1413969.0,
+   "divida_bruta": 1391746.0,
+   "patrimonio": 2317404.0,
+   "ano": 2022
+  },
+  {
+   "receita": 4897288.0,
+   "ebit": 979634.0,
+   "resultado_financeiro": 185827.0,
+   "lucro_antes_ir": 1165461.0,
+   "ir": -374188.0,
+   "outras_receitas_oper": -4002.0,
+   "lucro": 787508.0,
+   "lpa_classe": 7.142,
+   "depreciacao": 246733.0,
+   "caixa_operacional": 1065124.0,
+   "capex": 412374.0,
+   "dividendos_pagos": 345392.0,
+   "recompra": 1582.0,
+   "ativo_total": 6396491.0,
+   "caixa": 2138041.0,
+   "divida_bruta": 2061387.0,
+   "patrimonio": 2422333.0,
+   "ano": 2023
+  },
+  {
+   "receita": 5431599.0,
+   "ebit": 625019.0,
+   "resultado_financeiro": 159025.0,
+   "lucro_antes_ir": 784044.0,
+   "ir": -226926.0,
+   "outras_receitas_oper": 170921.0,
+   "lucro": 555596.0,
+   "lpa_classe": 4.7291,
+   "depreciacao": 321624.0,
+   "caixa_operacional": 692727.0,
+   "capex": 670902.0,
+   "dividendos_pagos": 438648.0,
+   "recompra": 62223.0,
+   "ativo_total": 7111789.0,
+   "caixa": 1584782.0,
+   "divida_bruta": 2317982.0,
+   "patrimonio": 2790457.0,
+   "ano": 2024
+  },
+  {
+   "receita": 5142676.0,
+   "ebit": 793527.0,
+   "resultado_financeiro": -144807.0,
+   "lucro_antes_ir": 648720.0,
+   "ir": -166976.0,
+   "outras_receitas_oper": 98393.0,
+   "lucro": 488622.0,
+   "lpa_classe": 4.0981,
+   "depreciacao": 314164.0,
+   "caixa_operacional": 1109123.0,
+   "capex": 1075968.0,
+   "dividendos_pagos": 1319692.0,
+   "recompra": 62748.0,
+   "ativo_total": 7234816.0,
+   "caixa": 1074223.0,
+   "divida_bruta": 3526567.0,
+   "patrimonio": 1803799.0,
+   "ano": 2025
+  }
+ ],
+ "ultimos_12m": {
+  "receita": 5255665.0,
+  "ebit": 460744.0,
+  "resultado_financeiro": -253934.0,
+  "lucro_antes_ir": 206810.0,
+  "ir": -69508.0,
+  "outras_receitas_oper": 13346.0,
+  "lucro": 143512.0,
+  "depreciacao": 324311.0,
+  "caixa_operacional": 1199468.0,
+  "capex": 731764.0,
+  "dividendos_pagos": 684434.0,
+  "recompra": 0.0,
+  "lucro_ano_ate_agora": 148647.0,
+  "lucro_ano_ate_agora_ano_anterior": 493757.0,
+  "lucro_ultimo_trimestre": -13899.0
+ },
+ "referencia_12m": "2026-09-30",
+ "balanco_atual": {
+  "ativo_total": 7620349.0,
+  "caixa": 1355083.0,
+  "divida_bruta": 3649377.0,
+  "patrimonio": 1998075.0
+ },
+ "acoes": {
+  "on": 38985383.0,
+  "pn": 72694182.0,
+  "data": "2026-09-30"
+ },
+ "acoes_equivalentes_classe": 119231351.11393085,
+ "mercado": {
+  "preco": 41.34,
+  "data_preco": "2026-12-18",
+  "historico_mensal": [
+   {
+    "data": "2017-01-01",
+    "fechamento": 4.7
+   },
+   {
+    "data": "2017-02-01",
+    "fechamento": 5.0
+   },
+   {
+    "data": "2017-03-01",
+    "fechamento": 5.49
+   },
+   {
+    "data": "2017-04-01",
+    "fechamento": 5.44
+   },
+   {
+    "data": "2017-05-01",
+    "fechamento": 6.38
+   },
+   {
+    "data": "2017-06-01",
+    "fechamento": 6.65
+   },
+   {
+    "data": "2017-07-01",
+    "fechamento": 6.51
+   },
+   {
+    "data": "2017-08-01",
+    "fechamento": 7.07
+   },
+   {
+    "data": "2017-09-01",
+    "fechamento": 7.73
+   },
+   {
+    "data": "2017-10-01",
+    "fechamento": 8.43
+   },
+   {
+    "data": "2017-11-01",
+    "fechamento": 10.65
+   },
+   {
+    "data": "2017-12-01",
+    "fechamento": 10.82
+   },
+   {
+    "data": "2018-01-01",
+    "fechamento": 14.45
+   },
+   {
+    "data": "2018-02-01",
+    "fechamento": 18.95
+   },
+   {
+    "data": "2018-03-01",
+    "fechamento": 18.89
+   },
+   {
+    "data": "2018-04-01",
+    "fechamento": 18.8
+   },
+   {
+    "data": "2018-05-01",
+    "fechamento": 27.23
+   },
+   {
+    "data": "2018-06-01",
+    "fechamento": 23.49
+   },
+   {
+    "data": "2018-07-01",
+    "fechamento": 25.1
+   },
+   {
+    "data": "2018-08-01",
+    "fechamento": 26.36
+   },
+   {
+    "data": "2018-09-01",
+    "fechamento": 22.08
+   },
+   {
+    "data": "2018-10-01",
+    "fechamento": 24.55
+   },
+   {
+    "data": "2018-11-01",
+    "fechamento": 25.48
+   },
+   {
+    "data": "2018-12-01",
+    "fechamento": 26.56
+   },
+   {
+    "data": "2019-01-01",
+    "fechamento": 26.49
+   },
+   {
+    "data": "2019-02-01",
+    "fechamento": 27.97
+   },
+   {
+    "data": "2019-03-01",
+    "fechamento": 27.56
+   },
+   {
+    "data": "2019-04-01",
+    "fechamento": 27.27
+   },
+   {
+    "data": "2019-05-01",
+    "fechamento": 25.79
+   },
+   {
+    "data": "2019-06-01",
+    "fechamento": 29.67
+   },
+   {
+    "data": "2019-07-01",
+    "fechamento": 27.79
+   },
+   {
+    "data": "2019-08-01",
+    "fechamento": 25.97
+   },
+   {
+    "data": "2019-09-01",
+    "fechamento": 26.31
+   },
+   {
+    "data": "2019-10-01",
+    "fechamento": 24.88
+   },
+   {
+    "data": "2019-11-01",
+    "fechamento": 25.02
+   },
+   {
+    "data": "2019-12-01",
+    "fechamento": 29.59
+   },
+   {
+    "data": "2020-01-01",
+    "fechamento": 31.98
+   },
+   {
+    "data": "2020-02-01",
+    "fechamento": 25.1
+   },
+   {
+    "data": "2020-03-01",
+    "fechamento": 24.79
+   },
+   {
+    "data": "2020-04-01",
+    "fechamento": 24.17
+   },
+   {
+    "data": "2020-05-01",
+    "fechamento": 22.98
+   },
+   {
+    "data": "2020-06-01",
+    "fechamento": 24.75
+   },
+   {
+    "data": "2020-07-01",
+    "fechamento": 25.21
+   },
+   {
+    "data": "2020-08-01",
+    "fechamento": 30.17
+   },
+   {
+    "data": "2020-09-01",
+    "fechamento": 28.51
+   },
+   {
+    "data": "2020-10-01",
+    "fechamento": 28.76
+   },
+   {
+    "data": "2020-11-01",
+    "fechamento": 32.21
+   },
+   {
+    "data": "2020-12-01",
+    "fechamento": 40.41
+   },
+   {
+    "data": "2021-01-01",
+    "fechamento": 43.62
+   },
+   {
+    "data": "2021-02-01",
+    "fechamento": 48.25
+   },
+   {
+    "data": "2021-03-01",
+    "fechamento": 52.7
+   },
+   {
+    "data": "2021-04-01",
+    "fechamento": 60.48
+   },
+   {
+    "data": "2021-05-01",
+    "fechamento": 76.85
+   },
+   {
+    "data": "2021-06-01",
+    "fechamento": 85.94
+   },
+   {
+    "data": "2021-07-01",
+    "fechamento": 80.17
+   },
+   {
+    "data": "2021-08-01",
+    "fechamento": 80.98
+   },
+   {
+    "data": "2021-09-01",
+    "fechamento": 70.88
+   },
+   {
+    "data": "2021-10-01",
+    "fechamento": 66.74
+   },
+   {
+    "data": "2021-11-01",
+    "fechamento": 77.6
+   },
+   {
+    "data": "2021-12-01",
+    "fechamento": 85.29
+   },
+   {
+    "data": "2022-01-01",
+    "fechamento": 76.85
+   },
+   {
+    "data": "2022-02-01",
+    "fechamento": 79.34
+   },
+   {
+    "data": "2022-03-01",
+    "fechamento": 82.31
+   },
+   {
+    "data": "2022-04-01",
+    "fechamento": 83.31
+   },
+   {
+    "data": "2022-05-01",
+    "fechamento": 86.81
+   },
+   {
+    "data": "2022-06-01",
+    "fechamento": 76.69
+   },
+   {
+    "data": "2022-07-01",
+    "fechamento": 74.0
+   },
+   {
+    "data": "2022-08-01",
+    "fechamento": 83.62
+   },
+   {
+    "data": "2022-09-01",
+    "fechamento": 77.98
+   },
+   {
+    "data": "2022-10-01",
+    "fechamento": 84.26
+   },
+   {
+    "data": "2022-11-01",
+    "fechamento": 77.2
+   },
+   {
+    "data": "2022-12-01",
+    "fechamento": 74.51
+   },
+   {
+    "data": "2023-01-01",
+    "fechamento": 70.55
+   },
+   {
+    "data": "2023-02-01",
+    "fechamento": 67.97
+   },
+   {
+    "data": "2023-03-01",
+    "fechamento": 60.27
+   },
+   {
+    "data": "2023-04-01",
+    "fechamento": 57.05
+   },
+   {
+    "data": "2023-05-01",
+    "fechamento": 60.24
+   },
+   {
+    "data": "2023-06-01",
+    "fechamento": 67.83
+   },
+   {
+    "data": "2023-07-01",
+    "fechamento": 68.09
+   },
+   {
+    "data": "2023-08-01",
+    "fechamento": 65.74
+   },
+   {
+    "data": "2023-09-01",
+    "fechamento": 67.02
+   },
+   {
+    "data": "2023-10-01",
+    "fechamento": 60.69
+   },
+   {
+    "data": "2023-11-01",
+    "fechamento": 61.41
+   },
+   {
+    "data": "2023-12-01",
+    "fechamento": 63.99
+   },
+   {
+    "data": "2024-01-01",
+    "fechamento": 60.91
+   },
+   {
+    "data": "2024-02-01",
+    "fechamento": 57.08
+   },
+   {
+    "data": "2024-03-01",
+    "fechamento": 56.83
+   },
+   {
+    "data": "2024-04-01",
+    "fechamento": 52.5
+   },
+   {
+    "data": "2024-05-01",
+    "fechamento": 50.07
+   },
+   {
+    "data": "2024-06-01",
+    "fechamento": 47.56
+   },
+   {
+    "data": "2024-07-01",
+    "fechamento": 51.0
+   },
+   {
+    "data": "2024-08-01",
+    "fechamento": 47.39
+   },
+   {
+    "data": "2024-09-01",
+    "fechamento": 46.7
+   },
+   {
+    "data": "2024-10-01",
+    "fechamento": 44.42
+   },
+   {
+    "data": "2024-11-01",
+    "fechamento": 49.8
+   },
+   {
+    "data": "2024-12-01",
+    "fechamento": 46.2
+   },
+   {
+    "data": "2025-01-01",
+    "fechamento": 48.5
+   },
+   {
+    "data": "2025-02-01",
+    "fechamento": 45.49
+   },
+   {
+    "data": "2025-03-01",
+    "fechamento": 53.0
+   },
+   {
+    "data": "2025-04-01",
+    "fechamento": 50.07
+   },
+   {
+    "data": "2025-05-01",
+    "fechamento": 55.49
+   },
+   {
+    "data": "2025-06-01",
+    "fechamento": 52.22
+   },
+   {
+    "data": "2025-07-01",
+    "fechamento": 50.0
+   },
+   {
+    "data": "2025-08-01",
+    "fechamento": 56.61
+   },
+   {
+    "data": "2025-09-01",
+    "fechamento": 60.2
+   },
+   {
+    "data": "2025-10-01",
+    "fechamento": 59.9
+   },
+   {
+    "data": "2025-11-01",
+    "fechamento": 54.83
+   },
+   {
+    "data": "2025-12-01",
+    "fechamento": 57.88
+   },
+   {
+    "data": "2026-01-01",
+    "fechamento": 60.13
+   },
+   {
+    "data": "2026-02-01",
+    "fechamento": 65.1
+   },
+   {
+    "data": "2026-03-01",
+    "fechamento": 59.7
+   },
+   {
+    "data": "2026-04-01",
+    "fechamento": 60.05
+   },
+   {
+    "data": "2026-05-01",
+    "fechamento": 58.57
+   },
+   {
+    "data": "2026-06-01",
+    "fechamento": 57.74
+   },
+   {
+    "data": "2026-07-01",
+    "fechamento": 59.12
+   },
+   {
+    "data": "2026-08-01",
+    "fechamento": 55.64
+   },
+   {
+    "data": "2026-09-01",
+    "fechamento": 54.82
+   },
+   {
+    "data": "2026-10-01",
+    "fechamento": 50.0
+   },
+   {
+    "data": "2026-11-01",
+    "fechamento": 50.72
+   },
+   {
+    "data": "2026-12-01",
+    "fechamento": 41.35
+   },
+   {
+    "data": "2026-12-18",
+    "fechamento": 41.34
+   }
+  ]
+ },
+ "fonte": "CVM, Dados Abertos (DFP e ITR consolidados); cotação: Yahoo Finance",
+ "atualizado_em": "2026-12-18T21:43Z"
+}
