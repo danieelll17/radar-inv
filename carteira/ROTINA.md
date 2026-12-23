@@ -53,12 +53,13 @@ Nunca invente número: se não achar a fonte, deixe o valor anterior e diga isso
 
 ## 5. Relatórios da página
 
-Reescreva `relatorios.json` (formato `{"rows": [{"ticker", "data", "texto"}], "meta": [...]}`), um texto de 3 a 6
-frases por ativo, honesto, com o que mudou no balanço. Suba com `upload_asset` no artefato e atualize o documento
-`datasets/relatorios` (`update` com `source.url` novo e `updated.at` = agora).
+Os textos ficam na aba **Relatórios** da planilha (A = ticker, B = data com apóstrofo na frente, ex. `'20/02/2027`,
+C = texto). A página lê essa aba direto. Reescreva o texto de cada ativo que teve novidade (3 a 6 frases, honesto,
+dizendo o que mudou no balanço ou no relatório do fundo) e atualize a data. Ativo novo ganha uma linha nova.
 
 ## 6. Conferir e avisar
 
-- Leia `data/users/<id>/check` e `runs` do artefato (o id vem de `db_whoami`). Corrija o que falhar.
+- Se as ferramentas de artefato estiverem disponíveis, leia `data/users/<id>/check` e `runs` do artefato (o id vem de
+  `db_whoami`) e corrija o que falhar. Se não estiverem, diga no resumo que a página não foi conferida.
 - Mande ao dono um resumo curto em português: o que foi atualizado, vereditos que mudaram (modo Renda e Crescimento),
   alertas novos e o que não deu para atualizar.
