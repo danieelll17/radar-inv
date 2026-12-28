@@ -1801,5 +1801,11 @@
   "setor_cvm": "Seguradoras e Corretoras",
   "setor": "Seguros",
   "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "B3SA3",
+  "empresa": "B3",
+  "setor": "Bolsa (B3)",
+  "cnpj": "09.346.601/0001-25"
  }
 ]
