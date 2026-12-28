@@ -1,0 +1,1307 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+#dash-root{--dash-gutter:0}
+.rc{--bg:#0b0b0b;--card:#141414;--card2:#1b1a17;--line:#2a2822;--ink:#f3efe6;--mute:#a59f92;--faint:#7d786d;--gold:#d4af37;--gold2:#f2d27a;--gold3:#8a7224;--up:#7bc47f;--down:#ff7b72;--amb:#e8a33d;
+  background:radial-gradient(120% 60% at 50% -10%,#2a2210 0%,#0b0b0b 55%) #0b0b0b;color:var(--ink);font-family:var(--font-anthropic-sans);padding:18px 14px 56px;display:flex;flex-direction:column;gap:16px;border-radius:var(--cds-radius);min-height:100%}
+.rc h1,.rc h2{font-family:Marcellus,Georgia,var(--font-anthropic-serif),serif;font-weight:400;color:var(--gold2);margin:0}
+.rc h1{font-size:30px;line-height:1.05}
+.rc h2{font-size:21px;margin:0 0 4px}
+.rc h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:0 0 10px}
+.rc-eyebrow{color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 4px}
+.rc-lede{color:var(--mute);margin:8px 0 0;line-height:1.5;font-size:15px}
+.rc-lede b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.rc-note{color:var(--mute);font-size:13px;margin:0 0 12px;line-height:1.45}
+.rc-up{color:var(--up)!important}.rc-down{color:var(--down)!important}
+
+/* navegação */
+.rc-nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;background:rgba(14,13,11,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #3a3222;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.rc-navb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border-radius:13px;color:var(--mute);font-size:11.5px;letter-spacing:.02em;min-height:44px}
+.rc-navb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rc-navb[aria-pressed="true"]{background:linear-gradient(180deg,#e6c255,#c9a12d);color:#1a1400;font-weight:600}
+.rc-navb:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.rc-page{display:flex;flex-direction:column;gap:18px}
+@media (prefers-reduced-motion:no-preference){.rc-page:not([hidden]){animation:rc-in var(--cds-dur-slow,.28s) var(--cds-ease-out,ease-out)}}
+@keyframes rc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rc-sec-head p{margin:2px 0 0}
+
+/* cartões */
+.rc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.rc-kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
+.rc-kpi.hero{grid-column:1/-1;background:linear-gradient(135deg,#2a210b,#151515 65%);border-color:#5a4a1a;padding:18px}
+.rc-kpi small{display:block;color:var(--mute);font-size:12px}
+.rc-kpi b{display:block;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:26px;color:var(--gold2);margin:4px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-kpi.hero b{font-size:38px}
+.rc-kpi em{display:block;font-style:normal;color:var(--mute);font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums}
+.rc-dtbox{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.rc-dtbox small{display:block;color:var(--mute);font-size:12px;margin-bottom:6px}
+.rc-dt{min-height:0}
+.rc-kpi em.rc-ontem{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.rc-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
+.rc-box > small{display:block;color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+
+/* mercado hoje */
+.rc-hoje{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;min-height:5em}
+.rc-hoje .rc-box{padding:12px 14px}
+.rc-hoje .rc-box small{display:block;color:var(--mute);font-size:12px;letter-spacing:0;text-transform:none;margin:0 0 2px}
+.rc-hoje .rc-v{font-family:Marcellus,Georgia,serif;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-hoje .rc-chg{font-size:13px;font-variant-numeric:tabular-nums;font-weight:500}
+#card-dia{display:block}
+
+/* divisão */
+.rc-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#222;margin:10px 0 10px}
+.rc-bar span{display:block;height:100%}
+.rc-leg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.rc-leg li{display:flex;align-items:center;gap:6px;color:var(--mute)}
+.rc-leg li i{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none}
+.rc-leg li b{font:inherit;color:var(--ink);margin:0}
+
+/* avisos */
+.rc-avisos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-height:3em}
+.rc-avisos li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;font-size:14px;line-height:1.45}
+.rc-avisos li .rc-ic{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;background:#2a2210;color:var(--gold2)}
+.rc-avisos li.t-warn .rc-ic{background:#3a2610;color:var(--amb)}
+.rc-avisos li.t-down .rc-ic{background:#3a1715;color:var(--down)}
+.rc-avisos li.t-up .rc-ic{background:#16301a;color:var(--up)}
+.rc-avisos li small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+
+/* movimento */
+.rc-movers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rc-mv{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-height:3em}
+.rc-mv li{display:grid;grid-template-columns:1fr auto auto;gap:10px;font-variant-numeric:tabular-nums;font-size:14px}
+.rc-mv li span:first-child{font-weight:500}
+.rc-mv li span:last-child{color:var(--mute);min-width:5.5em;text-align:right}
+
+/* atualização */
+.rc-upd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px;align-items:center;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.rc-upd div{min-width:0}
+.rc-upd small{display:block;color:var(--mute);font-size:11px;letter-spacing:.04em}
+.rc-upd b{font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+.rc-upd em{display:block;font-style:normal;color:var(--mute);font-size:11px}
+.rc-refresh{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:11px 16px;border-radius:13px;background:linear-gradient(180deg,#e6c255,#c9a12d);color:#1a1400;font-weight:600;font-size:14px;min-height:44px}
+.rc-refresh:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+/* modo e filtros */
+.rc-modo{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;max-width:420px}
+.rc-mode{all:unset;cursor:pointer;text-align:center;padding:10px 8px;border-radius:10px;color:var(--mute);font-size:14px}
+.rc-mode[aria-pressed="true"]{background:var(--gold);color:#1a1400;font-weight:500}
+.rc-mode:focus-visible{outline:2px solid var(--gold2)}
+.rc-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.rc-tab{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:13px}
+.rc-tab[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1400;font-weight:500}
+.rc-tab:focus-visible{outline:2px solid var(--gold2)}
+
+/* lista */
+.rc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rc-row{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:minmax(64px,auto) 1fr auto 14px;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.rc-list li:last-child .rc-row{border-bottom:0}
+.rc-row:hover,.rc-row:focus-visible{background:var(--card2);outline:none}
+.rc-row:disabled{cursor:default}
+.rc-row b{font-weight:500}
+.rc-row .rc-r{text-align:right;font-size:14px}
+.rc-row .rc-r small{display:block;color:var(--mute);font-size:12px}
+.rc-row .rc-chev{color:var(--faint);font-size:16px}
+
+/* oportunidades */
+.rc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.rc-op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.rc-op:hover,.rc-op:focus-visible{border-color:var(--gold);outline:none}
+.rc-op-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rc-op-tk{font-family:Marcellus,Georgia,serif;font-size:22px;color:var(--ink)}
+.rc-op-tp{color:var(--mute);font-size:12px}
+.rc-op p{margin:0;color:var(--mute);font-size:13px;line-height:1.4}
+.rc-badge{font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap;font-weight:500}
+.rc-b-op{background:var(--gold);color:#1a1400}
+.rc-b-ress{border:1px solid var(--gold);color:var(--gold2)}
+.rc-b-sem{border:1px solid var(--line);color:var(--mute)}
+.rc-b-nao{background:#3a1715;color:#ffb3ad}
+.rc-dots{display:flex;gap:6px;align-items:center}
+.rc-dot{width:12px;height:12px;border-radius:50%;display:inline-block;background:#444}
+.rc-d-verde{background:var(--up)}.rc-d-amarelo{background:var(--amb)}.rc-d-vermelho{background:var(--down)}.rc-d-sem{background:#3d3b36}
+
+/* mercado */
+.rc-ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.rc-ind .rc-box{display:flex;flex-direction:column;gap:4px}
+.rc-ind .rc-box small{color:var(--mute);font-size:12px;letter-spacing:0;text-transform:none;margin:0}
+.rc-ind .rc-v{font-family:Marcellus,Georgia,serif;font-size:26px;color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-ind .rc-v.txt{font-size:19px}
+.rc-ind .rc-chg{font-size:12px;font-variant-numeric:tabular-nums}
+.rc-ind .rc-ref{color:var(--faint);font-size:11.5px;line-height:1.35}
+.rc-ind .rc-sig{color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}
+.rc-agenda{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:3em}
+.rc-agenda li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.rc-agenda li:last-child{border-bottom:0}
+.rc-agenda .rc-when{color:var(--gold2);font-size:12.5px;font-weight:500;line-height:1.35}
+.rc-agenda li.hoje .rc-when{color:#1a1400;background:var(--gold);border-radius:8px;padding:2px 6px;align-self:start}
+.rc-agenda b{font-weight:500;font-size:14px}
+.rc-agenda small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:2px}
+.rc-placar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.rc-placar .rc-box b{display:block;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:26px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.rc-placar .rc-box em{font-style:normal;color:var(--mute);font-size:12px}
+.rc-tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.rc-tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.rc-tbl th{color:var(--mute);font-weight:500;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rc-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.rc-tbl tr:last-child td{border-bottom:0}
+.rc-empty{background:var(--card);border:1px dashed #4a3e18;border-radius:18px;padding:16px;color:var(--mute);font-size:14px;line-height:1.5;margin:0}
+
+/* raio-x */
+.rc-back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--gold2);font-size:14px;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);align-self:flex-start;min-height:28px}
+.rc-back:focus-visible{outline:2px solid var(--gold2)}
+.rc-sel{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rc-sel select{background-color:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:12px;min-height:44px;font-size:16px}
+.rc-verdict{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:var(--card2);border:1px solid #4a3e18}
+.rc-verdict p{margin:0;color:var(--ink);font-size:14px;line-height:1.45}
+.rc-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.rc-kv{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:0;font-variant-numeric:tabular-nums;font-size:14px;min-height:5em}
+.rc-kv dt{color:var(--mute);font-size:13px}
+.rc-kv dd{margin:0;text-align:right;display:flex;gap:8px;align-items:center;justify-content:flex-end;white-space:nowrap}
+.rc-kv dt small{display:block;color:var(--faint);font-size:11px;line-height:1.35;margin-top:1px}
+.rc-kv dt.rc-kv-cot span{color:var(--gold2)}
+#card-indicadores .rc-kv{row-gap:12px}
+.rc-checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-height:5em}
+.rc-checks li{display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:start;font-size:14px}
+.rc-checks .rc-dot{margin-top:4px}
+.rc-checks small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.rc-alert{font-size:12px;color:var(--amb);margin:10px 0 0;line-height:1.4}
+.rc-chart{position:relative;min-height:230px}
+.rc-chart svg text{fill:var(--mute);font-size:11px}
+.rc-tip{position:absolute;pointer-events:none;background:#000;border:1px solid var(--gold);border-radius:10px;padding:5px 9px;font-size:12px;white-space:nowrap;color:var(--ink)}
+.rc-report{line-height:1.6;margin:0;font-size:15px;min-height:4em}
+.rc-health{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rc-health-card h3{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:20px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;letter-spacing:0;text-transform:none}
+.rc-health-card p{margin:8px 0 0;color:var(--mute);font-size:13px;line-height:1.45}
+.rc details summary{cursor:pointer;color:var(--gold);font-size:14px}
+.rc details p{color:var(--mute);font-size:13px;line-height:1.5}
+@media print{.rc{background:#fff;color:#000}.rc-nav,.rc-back,.rc-refresh{display:none}.rc-page{break-before:page}}
+</style>
+
+<div class="rc">
+  <header class="rc-head" id="topo">
+    <p class="rc-eyebrow">Radar da carteira</p>
+    <h1>Minha carteira</h1>
+    <p class="rc-lede">Hoje sua carteira está em <b data-draw="lede-dia" data-source="resumo" data-field="Valor" data-where="Indicador=Ganho ou perda hoje">—</b> (<span data-draw="lede-dia-pct" data-source="dia" data-field="Variação da carteira hoje" data-row="0">—</span>).</p>
+  </header>
+
+  <nav class="rc-nav" id="navegacao" aria-label="Seções do radar">
+    <button class="rc-navb" type="button" data-go="inicio" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+    <button class="rc-navb" type="button" data-go="carteira" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l11-3v3"/><path d="M16 13.5h2"/></svg><span>Carteira</span></button>
+    <button class="rc-navb" type="button" data-go="oportunidades" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span>Oportunidades</span></button>
+    <button class="rc-navb" type="button" data-go="mercado" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M4 16l4-4 3 3 6-7 3 3"/></svg><span>Mercado</span></button>
+  </nav>
+
+  <!-- INÍCIO -->
+  <section id="inicio" class="rc-page">
+    <div id="mercado-hoje">
+      <h3>Mercado hoje</h3>
+      <div class="rc-hoje" data-draw="mercado-hoje" data-source="mercado carteira"></div>
+    </div>
+
+    <div class="rc-kpi hero" id="card-dia" data-embeddable><small>Sua carteira hoje</small><b data-draw="k-dia" data-source="resumo" data-field="Valor" data-where="Indicador=Ganho ou perda hoje">—</b><em><span data-draw="k-dia-pct" data-source="dia" data-field="Variação da carteira hoje" data-row="0">—</span> na carteira · <span data-draw="k-dia-comp" data-source="mercado">—</span></em><div class="rc-dtbox" id="hoje-por-tipo"><small>Hoje por tipo</small><ul class="rc-mv rc-dt" data-draw="dia-tipos" data-source="tipos"></ul></div><em class="rc-ontem">Pregão anterior: <span data-draw="k-ontem" data-source="resumo" data-field="Valor" data-where="Indicador=Ganho ou perda no último pregão antes de hoje">—</span> (<span data-draw="k-ontem-pct" data-source="resumo" data-field="Complemento" data-where="Indicador=Ganho ou perda no último pregão antes de hoje">—</span>)</em></div>
+
+    <div id="avisos-box">
+      <h3>O que olhar hoje</h3>
+      <ul class="rc-avisos" data-draw="avisos" data-source="agenda carteira avaliacao"></ul>
+    </div>
+
+    <div id="movimento">
+      <h3>Movimento de hoje</h3>
+      <div class="rc-movers">
+        <div class="rc-box" id="card-altas"><small>Maiores altas</small><ul class="rc-mv" data-draw="altas" data-source="carteira"></ul></div>
+        <div class="rc-box" id="card-quedas"><small>Maiores quedas</small><ul class="rc-mv" data-draw="quedas" data-source="carteira"></ul></div>
+      </div>
+    </div>
+
+    <div class="rc-upd" id="atualizacao">
+      <div><small>Cotações lidas às</small><b data-draw="upd-cot">—</b><em>O Google atualiza a cada 20 min</em></div>
+      <div><small>Indicadores e balanços</small><b data-draw="upd-ind" data-source="atualizacao" data-field="Valor" data-where="Indicador=Indicadores atualizados em">—</b><em data-draw="upd-bal" data-source="atualizacao" data-field="Valor" data-where="Indicador=Balanços usados">—</em></div>
+      <div><small>Mercado e agenda</small><b data-draw="upd-merc" data-source="mercado" data-field="Valor" data-where="Indicador=Atualizado em">—</b><em>Toda segunda, antes da abertura</em></div>
+      <button class="rc-refresh" type="button" aria-label="Atualizar os números agora">⟳ Atualizar agora</button>
+    </div>
+  </section>
+
+  <!-- CARTEIRA -->
+  <section id="carteira" class="rc-page" hidden>
+    <div class="rc-sec-head"><h2>Minha carteira</h2></div>
+    <div class="rc-kpis" id="resumo-carteira">
+      <div class="rc-kpi hero" id="card-valor" data-embeddable><small>Valor da carteira</small><b data-draw="k-valor" data-source="resumo" data-field="Valor" data-where="Indicador=Valor da carteira">—</b><em>Ações, FIIs, ETF, cripto e renda fixa · cotação com até 20 min de atraso</em></div>
+      <div class="rc-kpi" id="card-resultado" data-embeddable><small>Resultado desde a compra</small><b data-draw="k-res" data-source="resumo" data-field="Valor" data-where="Indicador=Resultado total contra o preço médio">—</b><em><span data-draw="k-res-pct" data-source="resumo" data-field="Complemento" data-where="Indicador=Resultado total contra o preço médio">—</span> sobre o investido · sem contar os proventos já recebidos</em></div>
+      <div class="rc-kpi" id="card-renda" data-embeddable><small>Proventos em 12 meses</small><b data-draw="renda-total" data-source="renda12m" data-field="Renda em 12 meses" data-row="0">—</b><em>≈ <span data-draw="renda-mes" data-source="renda12m" data-field="Por mês" data-row="0">—</span> por mês · estimativa com as quantidades de hoje</em></div>
+      <div class="rc-kpi" id="card-peso" data-embeddable style="grid-column:1/-1"><small>Divisão da carteira</small><div data-draw="divisao" data-source="tipos"></div></div>
+    </div>
+    <p class="rc-note" style="margin:4px 0 0">Na lista, cada bolinha é um item do checklist. Toque numa ação ou num FII para abrir o raio-x.</p>
+    <div class="rc-modo" role="group" aria-label="Modo de análise">
+      <button class="rc-mode" type="button" data-modo="Renda" aria-pressed="true">Renda · dividendos</button>
+      <button class="rc-mode" type="button" data-modo="Crescimento" aria-pressed="false">Crescimento</button>
+    </div>
+    <div class="rc-tabs" role="group" aria-label="Filtrar a carteira">
+      <button class="rc-tab" type="button" data-tab="todos" aria-pressed="true">Todos</button>
+      <button class="rc-tab" type="button" data-tab="acoes" aria-pressed="false">Ações</button>
+      <button class="rc-tab" type="button" data-tab="fiis" aria-pressed="false">FIIs</button>
+      <button class="rc-tab" type="button" data-tab="etf" aria-pressed="false">ETF</button>
+      <button class="rc-tab" type="button" data-tab="cripto" aria-pressed="false">Cripto</button>
+      <button class="rc-tab" type="button" data-tab="rf" aria-pressed="false">Renda fixa</button>
+    </div>
+    <div class="rc-modo" role="group" aria-label="O que a lista mostra">
+      <button class="rc-mode rc-vista" type="button" data-vista="hoje" aria-pressed="false">Hoje</button>
+      <button class="rc-mode rc-vista" type="button" data-vista="compra" aria-pressed="true">Desde a compra</button>
+    </div>
+    <ul class="rc-list" data-draw="lista" data-source="carteira avaliacao"></ul>
+    <details id="como-ler">
+      <summary>Como ler o checklist</summary>
+      <p>Checklist das ações: 1) negócio bom há anos — sem prejuízo nos últimos 5 anos, ROE de pelo menos 10% e lucro de 12 meses não muito abaixo da média de 5 anos; 2) balanço aguenta crise — dívida líquida até 2 vezes o EBITDA (energia e saneamento até 3,5) ou Basileia acima de 14% nos bancos; 3) trata bem o acionista — paga pelo menos 40% do lucro e rende 5% ao ano na média; 4) sem problema concreto nos relatórios; 5) preço com margem — pelo menos 20% abaixo do preço teto projetivo e abaixo da própria média de P/L ou P/VP. No modo Crescimento, o item 1 exige lucro de 12 meses acima da média de 5 anos, o item 3 vira ROE de pelo menos 15% e o item 5 vira P/L ou P/VP pelo menos 15% abaixo da própria média. Nos FIIs: vacância, patrimônio por cota, dividend yield, problemas nos relatórios e P/VP pelo menos 10% abaixo da média de 5 anos. Verde passa, laranja é atenção, vermelho falha, cinza é sem dado. ETF e cripto não têm balanço e ficam fora do checklist. Os números vêm da planilha "Carteira e indicadores" no seu Google Drive; os balanços, da CVM.</p>
+    </details>
+  </section>
+
+  <!-- OPORTUNIDADES -->
+  <section id="oportunidades" class="rc-page" hidden data-embeddable>
+    <div class="rc-sec-head"><h2>Oportunidades</h2><p class="rc-note">Só aparece o que passa nos 4 primeiros itens do checklist e está barato contra a própria história. Toque num cartão para abrir o raio-x.</p></div>
+    <div class="rc-modo" role="group" aria-label="Modo de análise">
+      <button class="rc-mode" type="button" data-modo="Renda" aria-pressed="true">Renda · dividendos</button>
+      <button class="rc-mode" type="button" data-modo="Crescimento" aria-pressed="false">Crescimento</button>
+    </div>
+    <p class="rc-note rc-modo-txt" data-modo-txt="Renda">Para quem quer dividendos: exige pagamento ao acionista e preço abaixo do teto projetivo.</p>
+    <p class="rc-note rc-modo-txt" data-modo-txt="Crescimento" hidden>Para empresas que pagam pouco e crescem: troca dividendos por ROE alto e lucro subindo, e mede o preço contra a própria média de P/L e P/VP. FIIs não mudam.</p>
+    <div class="rc-tabs" role="group" aria-label="Onde procurar">
+      <button class="rc-tab rc-onde" type="button" data-onde="carteira" aria-pressed="true">Na carteira</button>
+      <button class="rc-tab rc-onde" type="button" data-onde="fora" aria-pressed="false">Fora da carteira</button>
+    </div>
+    <div id="op-carteira">
+      <div class="rc-cards" data-draw="oport" data-source="avaliacao"></div>
+    </div>
+    <div id="op-fora" hidden>
+      <p class="rc-note">Empresas dos setores que você escolheu, com mais de R$ 5 milhões negociados por dia, que passam no checklist e estão com desconto. Os balanços são atualizados a cada trimestre; a cotação, ao vivo. "Candidata" quer dizer que as notícias ainda não foram conferidas; "Oportunidade", que foram e não há problema concreto.</p>
+      <div class="rc-cards" data-draw="garimpo-cards" data-source="garimpo carteira"></div>
+      <p class="rc-note" style="margin-top:12px" data-draw="garimpo-resumo" data-source="garimpo">—</p>
+    </div>
+  </section>
+
+  <!-- MERCADO -->
+  <section id="mercado" class="rc-page" hidden>
+    <div class="rc-sec-head"><h2>Mercado</h2><p class="rc-note">O que muda devagar: juros, inflação, o que o mercado espera e a agenda. Atualizado toda segunda de manhã, com o Boletim Focus do dia.</p></div>
+    <div class="rc-ind" id="indicadores-mercado" data-draw="mercado-ind" data-source="mercado"></div>
+
+    <div id="agenda">
+      <h3>Agenda</h3>
+      <ul class="rc-agenda" data-draw="agenda-lista" data-source="agenda"></ul>
+    </div>
+
+    <div id="placar">
+      <h3>Perspectiva da semana e placar</h3>
+      <p class="rc-note">Toda segunda, antes da abertura da bolsa, fica registrada a expectativa dos analistas para o Ibovespa na semana (alta, baixa ou neutra) e os riscos já noticiados. Na segunda seguinte entra o resultado. Um fato só conta como extraordinário se não estava entre os riscos listados.</p>
+      <div data-draw="semana-atual" data-source="semana"></div>
+      <p class="rc-empty" id="placar-vazio">O placar começa na semana de 04/01, quando a bolsa reabre. A primeira perspectiva fica registrada na segunda, 04/01, antes da abertura.</p>
+      <div class="rc-placar" id="placar-resumo" hidden>
+        <div class="rc-box"><small>Acertos</small><b data-draw="pl-acertos" data-source="placar" data-field="Taxa de acerto" data-row="0">—</b><em data-draw="pl-acertos-txt" data-source="placar">—</em></div>
+        <div class="rc-box"><small>Sem fato extraordinário</small><b data-draw="pl-normais" data-source="placar" data-field="Taxa sem fato extraordinário" data-row="0">—</b><em data-draw="pl-normais-txt" data-source="placar">—</em></div>
+        <div class="rc-box"><small>Chute "sempre alta"</small><b data-draw="pl-base" data-source="placar" data-field="Taxa do chute sempre alta" data-row="0">—</b><em>A perspectiva só vale alguma coisa se ganhar deste número.</em></div>
+      </div>
+      <div class="rc-tbl-wrap" id="placar-tabela" hidden>
+        <table class="rc-tbl" data-source="semana" data-row-key="Semana">
+          <thead><tr><th data-field="Semana">Semana</th><th data-field="Perspectiva">Perspectiva</th><th data-field="Ibovespa na semana">Ibovespa</th><th data-field="Acertou?">Acertou?</th><th data-field="Fato fora do previsto">Fora do previsto</th></tr></thead>
+          <tbody data-draw="placar-linhas"></tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Como o placar é contado</summary>
+        <p>Alta acerta se o Ibovespa subir na semana (de sexta a sexta); baixa acerta se cair; neutra acerta se ficar entre −1% e +1%. "Sem fato extraordinário" tira só as semanas em que aconteceu algo que ninguém estava noticiando quando a perspectiva foi registrada. O chute "sempre alta" mostra quantas vezes quem dissesse "alta" toda semana teria acertado. Com menos de 26 semanas, o placar ainda pode ser sorte.</p>
+      </details>
+    </div>
+
+    <div id="saude" data-embeddable>
+      <h3>Nubank e Inter</h3>
+      <p class="rc-note">Saúde dos bancos onde você tem conta. Basileia mínima exigida pelo Banco Central: 10,5%.</p>
+      <div class="rc-health" data-draw="saude" data-source="saude"></div>
+    </div>
+  </section>
+
+  <!-- RAIO-X -->
+  <section id="raio-x" class="rc-page" hidden>
+    <button class="rc-back" type="button" aria-label="Voltar para a tela anterior">← Voltar</button>
+    <div class="rc-sec-head"><h2>Raio-x do ativo</h2></div>
+    <div class="rc-sel">
+      <select class="dash-select" data-draw="sel-ativo" data-source="carteira" aria-label="Escolha o ativo"></select>
+      <span class="rc-badge" data-draw="sel-badge" data-source="avaliacao" data-field="Veredito Renda">—</span>
+    </div>
+    <div class="rc-verdict" id="card-veredito"><div class="rc-dots" data-draw="ver-dots" data-source="avaliacao"></div><p data-draw="ver-texto" data-source="avaliacao" data-field="Resumo Renda">—</p></div>
+    <div class="rc-grid2">
+      <div class="rc-box" id="card-checklist"><small>Checklist</small><ul class="rc-checks" data-draw="check" data-source="avaliacao"></ul></div>
+      <div class="rc-box" id="card-posicao"><small>Sua posição</small><dl class="rc-kv" data-draw="pos" data-source="carteira"></dl></div>
+      <div class="rc-box" id="card-indicadores"><small>Indicadores</small><dl class="rc-kv" data-draw="ind" data-source="empresas bancos fiis"></dl><p class="rc-alert" data-draw="alerta">—</p></div>
+    </div>
+    <div class="rc-box" id="card-lucro" data-embeddable><small>Lucro por trimestre · R$ milhões</small><div class="rc-chart" data-draw="lucro-chart" data-source="lucro"></div></div>
+    <div class="rc-box" id="card-relatorio"><small>Relatório do Claude <span data-draw="rel-data">—</span></small><p class="rc-report" data-draw="relatorio" data-source="relatorios" data-field="texto">—</p></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  // converte as tabelas da planilha (texto formatado em pt-BR) em linhas
+  const planilha = ({answer}) => {
+    const a = answer && (answer.values ? answer : (answer.content || answer.result || answer));
+    const v = a && a.values;
+    if (!Array.isArray(v) || !v.length) throw new Error('A planilha não devolveu valores para este intervalo.');
+    const conv = (s) => {
+      if (typeof s !== 'string') return s;
+      const t0 = s.trim();
+      if (t0 === '') return null;
+      let t = t0.replace(/R\$/g, '').replace(/\s/g, '');
+      const pct = /%$/.test(t);
+      t = t.replace(/[%x]$/, '');
+      if (!/^[+-]?\d{1,3}(\.\d{3})*(,\d+)?$|^[+-]?\d+(,\d+)?$/.test(t)) return t0;
+      const n = Number(t.replace(/\./g, '').replace(',', '.'));
+      return pct ? n / 100 : n;
+    };
+    const head = v[0].map((h) => String(h).trim());
+    const rows = v.slice(1).filter((r) => r && r[0] && String(r[0]).trim() !== '').map((r) => {
+      const o = {};
+      head.forEach((h, i) => { if (h) o[h] = conv(r[i] ?? ''); });
+      return o;
+    });
+    return {columns: head.filter(Boolean), rows};
+  };
+  ['carteira', 'empresas', 'bancos', 'fiis', 'lucro', 'saude', 'relatorios', 'mercado', 'semana', 'agenda', 'garimpo'].forEach((id) =>
+    dash.loader(id, {description: 'Lê o intervalo da planilha: a primeira linha dá os nomes das colunas; valores em reais e percentuais viram números.', fn: planilha}));
+
+  ['resumo', 'atualizacao'].forEach((id) => dash.loader(id, {
+    description: 'Lê um bloco de rótulo e valor da aba Carteira (rótulo, valor e complemento); valores em reais e percentuais viram números.',
+    fn: ({answer}) => {
+      const a = answer && (answer.values ? answer : (answer.content || answer.result || answer));
+      const v = a && a.values;
+      if (!Array.isArray(v) || !v.length) throw new Error('A planilha não devolveu valores para o resumo.');
+      const conv = (s) => {
+        if (typeof s !== 'string') return s;
+        const t0 = s.trim();
+        if (t0 === '') return null;
+        let t = t0.replace(/R\$/g, '').replace(/\s/g, '');
+        const pct = /%$/.test(t);
+        t = t.replace(/[%x]$/, '');
+        if (!/^[+-]?\d{1,3}(\.\d{3})*(,\d+)?$|^[+-]?\d+(,\d+)?$/.test(t)) return t0;
+        const n = Number(t.replace(/\./g, '').replace(',', '.'));
+        return pct ? n / 100 : n;
+      };
+      return {columns: ['Indicador', 'Valor', 'Complemento'],
+        rows: v.filter((r) => r && r[0]).map((r) => ({Indicador: String(r[0]).trim(), Valor: conv(r[1] ?? ''), Complemento: conv(r[2] ?? '')}))};
+    }
+  }));
+
+  dash.calc('avaliacao', {
+    title: 'Checklist de cada ativo',
+    description: 'Aplica os 5 itens do checklist a cada ativo, nos modos Renda e Crescimento, e dá o veredito: Oportunidade, Oportunidade com ressalva, Sem desconto ou Não passa. FIIs usam o mesmo checklist nos dois modos.',
+    inputs: ['carteira', 'empresas', 'bancos', 'fiis'],
+    fn: (carteira, empresas, bancos, fiis) => {
+      const risco = /calote|reestrutura|cortou|corte|suspend|recupera[cç][aã]o judicial|preju[ií]zo no [uú]ltimo/i;
+      const nm = (v) => typeof v === 'number';
+      const pc = (x) => Math.round(Math.abs(x) * 100) + '%';
+      const julgar = (c, falha, aten, extra) => {
+        const v = c.slice(0, 4).includes('vermelho') ? 'Não passa'
+          : c[4] === 'verde' ? (c.slice(0, 4).every((x) => x === 'verde' || x === 'sem dado') ? 'Oportunidade' : 'Oportunidade com ressalva')
+          : 'Sem desconto';
+        const verm = falha.filter((_, i) => c[i] === 'vermelho');
+        const amar = aten.filter((_, i) => c[i] === 'amarelo');
+        const resumo = v === 'Não passa' ? 'Não passa: ' + verm.join(', ') + '.'
+          : v === 'Sem desconto' ? 'Bons fundamentos, mas sem desconto no preço hoje' + (amar.length ? ' (atenção: ' + amar.join(', ') + ').' : '.')
+          : (extra ? extra.charAt(0).toUpperCase() + extra.slice(1) : 'Abaixo da própria média') + (amar.length ? '. Atenção: ' + amar.join(', ') + '.' : '.');
+        return [v, resumo];
+      };
+      const out = [];
+      for (const pos of carteira) {
+        const t = pos['Ativo'];
+        const e = empresas.find((r) => r['Ação'] === t), b = bancos.find((r) => r['Ação'] === t), f = fiis.find((r) => r['FII'] === t);
+        const row = {Ativo: t};
+        if (f) {
+          const vac = f['Vacância física'], vp = f['Variação do patrimônio em 12 meses'], dy = f['Dividend yield 12m'], d = f['P/VP contra a média'];
+          const c = [
+            !nm(vac) ? 'sem dado' : vac < 0.05 ? 'verde' : vac < 0.10 ? 'amarelo' : 'vermelho',
+            !nm(vp) ? 'sem dado' : vp >= 0 ? 'verde' : vp >= -0.03 ? 'amarelo' : 'vermelho',
+            !nm(dy) ? 'sem dado' : dy >= 0.08 ? 'verde' : dy >= 0.06 ? 'amarelo' : 'vermelho',
+            risco.test(String(f['Observação'] || '')) ? 'vermelho' : 'verde',
+            !nm(d) ? 'sem dado' : d <= -0.10 ? 'verde' : d < 0 ? 'amarelo' : 'vermelho'];
+          const nomes = ['Imóveis ocupados', 'Patrimônio preservado', 'Paga bem', 'Sem problema concreto', 'Preço abaixo da média'];
+          const [v, resumo] = julgar(c, ['vacância alta', 'patrimônio por cota caindo', 'rendimento baixo', 'problema concreto nos relatórios'],
+            ['vacância um pouco alta', 'patrimônio caiu um pouco', 'rendimento mediano', 'tem alerta para ler'], nm(d) && d < 0 ? `P/VP ${pc(d)} abaixo da média de 5 anos` : '');
+          Object.assign(row, {Tipo: 'FII', 'Desconto contra a média': d});
+          for (const m of ['Renda', 'Crescimento']) {
+            c.forEach((x, i) => { row[`${m} ${i + 1}`] = x; row[`${m} item ${i + 1}`] = nomes[i]; });
+            row[`Veredito ${m}`] = v; row[`Resumo ${m}`] = resumo;
+          }
+        } else if (e || b) {
+          const r = e || b;
+          const lpa = r['Lucro por ação 12m'], roe = r['ROE 12m'], prej = r['Anos com prejuízo nos últimos 5'], vs = r['Lucro 12m contra a média de 5 anos'];
+          // efeito não recorrente marcado na planilha: o lucro de 12 meses, o P/L e o ROE estão distorcidos por um trimestre pontual
+          const pontual = String(r['Efeito não recorrente no lucro 12m'] || '') === 'Sim';
+          const ruim = pontual ? (nm(prej) && prej >= 2) : (nm(lpa) && lpa <= 0) || (nm(prej) && prej >= 2) || (nm(roe) && roe < 0.05) || (nm(vs) && vs < -0.5);
+          let c2;
+          if (b) { const bas = r['Índice de Basileia']; c2 = !nm(bas) ? 'sem dado' : bas >= 0.14 ? 'verde' : bas >= 0.11 ? 'amarelo' : 'vermelho'; }
+          else {
+            const dv = r['Dívida líquida / EBITDA'], energia = /Energia|Saneamento/.test(String(r['Setor'] || ''));
+            c2 = !nm(dv) ? 'sem dado' : dv <= (energia ? 3.5 : 2) ? 'verde' : dv <= (energia ? 4.5 : 3.5) ? 'amarelo' : 'vermelho';
+          }
+          const al = String(r['Alertas'] || '');
+          const c4 = risco.test(al) ? 'vermelho' : al && al !== 'Nenhum' ? 'amarelo' : 'verde';
+          const m = r['Margem de segurança'], pl = r['P/L contra a média'], pvp = r['P/VP contra a média'];
+          const descs = [pl, pvp].filter(nm);
+          const desc = descs.length ? Math.min(...descs) : null;
+          const nomeDesc = nm(pl) && desc === pl ? 'P/L' : 'P/VP';
+          // Renda: dividendos e preço teto projetivo
+          const py = r['Payout médio 5 anos'], dym = r['Dividend yield médio 5 anos'];
+          const renda = [
+            ruim ? 'vermelho' : pontual ? 'amarelo' : (prej === 0 && nm(roe) && roe >= 0.10 && (!nm(vs) || vs >= -0.2)) ? 'verde' : 'amarelo',
+            c2,
+            !nm(py) ? 'sem dado' : py >= 0.40 && dym >= 0.05 ? 'verde' : py >= 0.25 && dym >= 0.03 ? 'amarelo' : 'vermelho',
+            c4,
+            pontual ? (!nm(pvp) ? 'sem dado' : pvp <= -0.15 ? 'verde' : pvp < 0 ? 'amarelo' : 'vermelho')
+              : !nm(m) ? 'sem dado' : m >= 0.20 && nm(desc) && desc < 0 ? 'verde' : m >= 0 ? 'amarelo' : 'vermelho'];
+          // Crescimento: lucro subindo, ROE alto e preço abaixo da própria média
+          const cresc = [
+            ruim ? 'vermelho' : pontual ? 'amarelo' : (prej === 0 && nm(roe) && roe >= 0.10 && nm(vs) && vs >= 0) ? 'verde' : 'amarelo',
+            c2,
+            !nm(roe) ? 'sem dado' : roe >= 0.15 ? 'verde' : roe >= 0.10 || pontual ? 'amarelo' : 'vermelho',
+            c4,
+            pontual ? (!nm(pvp) ? 'sem dado' : pvp <= -0.15 ? 'verde' : pvp < 0 ? 'amarelo' : 'vermelho')
+              : !nm(desc) ? 'sem dado' : desc <= -0.15 ? 'verde' : desc < 0 ? 'amarelo' : 'vermelho'];
+          const capital = b ? 'capital apertado' : 'dívida alta', capitalA = b ? 'capital com pouca folga' : 'dívida um pouco alta';
+          const [vR, rR] = julgar(renda, ['lucro fraco ou bem abaixo da média', capital, 'paga pouco ao acionista', 'problema concreto nos relatórios'],
+            [pontual ? 'queda pontual no lucro' : 'lucro abaixo do ideal', capitalA, 'dividendos medianos', 'tem alerta para ler'], pontual && nm(pvp) && pvp < 0 ? `P/VP ${pc(pvp)} abaixo da média de 5 anos (lucro de 12 meses distorcido por efeito pontual)` : nm(m) && m > 0 ? `margem de ${pc(m)} no preço teto` : '');
+          const [vC, rC] = julgar(cresc, ['lucro fraco ou bem abaixo da média', capital, 'retorno sobre o patrimônio baixo', 'problema concreto nos relatórios'],
+            [pontual ? 'queda pontual no lucro' : 'lucro abaixo da média de 5 anos', capitalA, pontual ? 'ROE distorcido pela queda pontual' : 'ROE abaixo de 15%', 'tem alerta para ler'], pontual && nm(pvp) && pvp < 0 ? `P/VP ${pc(pvp)} abaixo da média de 5 anos (lucro de 12 meses distorcido por efeito pontual)` : nm(desc) && desc < 0 ? `${nomeDesc} ${pc(desc)} abaixo da média de 5 anos` : '');
+          const nR = ['Negócio bom há anos', 'Balanço aguenta crise', 'Trata bem o acionista', 'Sem problema concreto', 'Preço com margem'];
+          const nC = ['Negócio crescendo', 'Balanço aguenta crise', 'Reinveste bem (ROE)', 'Sem problema concreto', 'Preço abaixo da média'];
+          Object.assign(row, {Tipo: b ? 'Banco' : 'Ação', 'Desconto contra a média': desc});
+          renda.forEach((x, i) => { row[`Renda ${i + 1}`] = x; row[`Renda item ${i + 1}`] = nR[i]; });
+          cresc.forEach((x, i) => { row[`Crescimento ${i + 1}`] = x; row[`Crescimento item ${i + 1}`] = nC[i]; });
+          Object.assign(row, {'Veredito Renda': vR, 'Resumo Renda': rR, 'Veredito Crescimento': vC, 'Resumo Crescimento': rC});
+        } else continue;
+        out.push(row);
+      }
+      return out;
+    }
+  });
+
+  dash.calc('tipos', {
+    title: 'Carteira por tipo de ativo',
+    description: 'Soma o valor atual e o ganho ou perda de hoje de cada tipo de ativo (ação, FII, ETF, cripto, renda fixa), a variação de hoje de cada tipo (ganho de hoje dividido pelo valor de ontem) e o peso de cada um no total.',
+    inputs: ['carteira'],
+    fn: (carteira) => {
+      const ordem = ['Ação', 'FII', 'ETF', 'Cripto', 'Renda fixa'];
+      const g = {};
+      for (const r of carteira) {
+        const t = r['Tipo'];
+        if (!t) continue;
+        g[t] = g[t] || {Tipo: t, Valor: 0, Hoje: 0};
+        g[t].Valor += Number(r['Valor atual']) || 0;
+        g[t].Hoje += Number(r['Ganho ou perda hoje (R$)']) || 0;
+      }
+      const total = Object.values(g).reduce((s, x) => s + x.Valor, 0);
+      return Object.values(g).map((x) => ({...x, 'Hoje (%)': x.Valor - x.Hoje > 0 ? x.Hoje / (x.Valor - x.Hoje) : 0, Peso: total ? x.Valor / total : 0}))
+        .sort((a, b) => (ordem.indexOf(a.Tipo) + 1 || 99) - (ordem.indexOf(b.Tipo) + 1 || 99));
+    }
+  });
+
+  dash.calc('dia', {
+    title: 'Variação da carteira hoje',
+    description: 'Ganho ou perda de hoje somado de todos os ativos, dividido pelo valor da carteira no fechamento anterior (valor de agora menos o ganho de hoje).',
+    inputs: ['carteira'],
+    fn: (carteira) => {
+      const hoje = carteira.reduce((s, r) => s + (Number(r['Ganho ou perda hoje (R$)']) || 0), 0);
+      const valor = carteira.reduce((s, r) => s + (Number(r['Valor atual']) || 0), 0);
+      return [{'Ganho ou perda hoje': hoje, 'Variação da carteira hoje': valor - hoje ? hoje / (valor - hoje) : 0}];
+    }
+  });
+
+  dash.calc('renda12m', {
+    title: 'Proventos de 12 meses (estimativa)',
+    description: 'Quantidade de hoje de cada ação e FII vezes os dividendos ou rendimentos pagos por ação ou cota nos últimos 12 meses. Estima quanto a carteira paga por ano; não é o que você recebeu, porque as quantidades mudaram ao longo do ano.',
+    inputs: ['carteira', 'empresas', 'bancos', 'fiis'],
+    fn: (carteira, empresas, bancos, fiis) => {
+      let total = 0, n = 0;
+      for (const pos of carteira) {
+        const t = pos['Ativo'], q = Number(pos['Quantidade']);
+        const e = empresas.find((r) => r['Ação'] === t) || bancos.find((r) => r['Ação'] === t);
+        const f = fiis.find((r) => r['FII'] === t);
+        const d = e ? e['Dividendos 12m por ação'] : f ? f['Proventos 12m por cota'] : null;
+        if (typeof d === 'number' && q) { total += q * d; n += 1; }
+      }
+      return [{'Renda em 12 meses': total, 'Por mês': total / 12, 'Ativos com dado': n}];
+    }
+  });
+
+  dash.calc('placar', {
+    title: 'Placar da perspectiva semanal',
+    description: 'Conta as semanas já fechadas na aba Semana: quantas a perspectiva acertou, quantas acertou tirando as semanas com fato fora do previsto que não estava nos riscos, e quantas o chute "sempre alta" teria acertado (semanas em que o Ibovespa subiu).',
+    inputs: ['semana'],
+    fn: (semana) => {
+      const fechadas = semana.filter((r) => r['Acertou?'] === 'Sim' || r['Acertou?'] === 'Não');
+      const extra = (r) => String(r['Fato fora do previsto'] || '').trim() !== '' && String(r['Estava nos riscos?'] || '').trim() === 'Não';
+      const normais = fechadas.filter((r) => !extra(r));
+      const ac = fechadas.filter((r) => r['Acertou?'] === 'Sim').length;
+      const acN = normais.filter((r) => r['Acertou?'] === 'Sim').length;
+      const alta = fechadas.filter((r) => typeof r['Ibovespa na semana'] === 'number' && r['Ibovespa na semana'] > 0).length;
+      const tx = (a, b) => (b ? a / b : null);
+      return [{'Semanas fechadas': fechadas.length, 'Acertos': ac, 'Taxa de acerto': tx(ac, fechadas.length),
+        'Semanas sem fato extraordinário': normais.length, 'Acertos sem fato extraordinário': acN, 'Taxa sem fato extraordinário': tx(acN, normais.length),
+        'Chute sempre alta acertaria': alta, 'Taxa do chute sempre alta': tx(alta, fechadas.length)}];
+    }
+  });
+  window.rc = {
+    sel: 'UNIP3', tab: 'todos', modo: 'Renda',
+    V: (r) => r['Veredito ' + window.rc.modo],
+    R: (r) => r['Resumo ' + window.rc.modo],
+    C: (r, i) => r[window.rc.modo + ' ' + i],
+    N: (r, i) => r[window.rc.modo + ' item ' + i],
+    qcols: (row) => Object.keys(row).filter((k) => /^[1-4]T\d{2}$/.test(k))
+      .sort((a, b) => (Number(a.slice(2)) - Number(b.slice(2))) || (Number(a[0]) - Number(b[0]))).slice(-8),
+    brl: (n) => typeof n === 'number' ? n.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'}) : (n ?? '—'),
+    brlS: (n) => typeof n === 'number' ? (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'}) : (n ?? '—'),
+    pct: (n, d = 1) => typeof n === 'number' ? (n * 100).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d}) + '%' : (n ?? '—'),
+    pctS: (n, d = 1) => typeof n === 'number' ? (n > 0 ? '+' : n < 0 ? '−' : '') + (Math.abs(n) * 100).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d}) + '%' : (n ?? '—'),
+    x: (n) => typeof n === 'number' ? n.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + 'x' : (n ?? '—'),
+    tone: (n) => typeof n !== 'number' || n === 0 ? '' : n > 0 ? 'rc-up' : 'rc-down',
+    enc: (s) => encodeURIComponent(String(s)).replace(/%20/g, ' '),
+    mark: (el, src, field, key, val) => { el.dataset.source = src; el.dataset.field = field; if (key) el.dataset.where = key + '=' + window.rc.enc(val); return el; },
+    badgeClass: (v) => v === 'Oportunidade' ? 'rc-badge rc-b-op' : v === 'Oportunidade com ressalva' ? 'rc-badge rc-b-ress' : v === 'Não passa' ? 'rc-badge rc-b-nao' : 'rc-badge rc-b-sem',
+    dot: (c) => { const s = document.createElement('span'); s.className = 'rc-dot ' + (c === 'verde' ? 'rc-d-verde' : c === 'amarelo' ? 'rc-d-amarelo' : c === 'vermelho' ? 'rc-d-vermelho' : 'rc-d-sem'); s.setAttribute('aria-label', c); return s; },
+    aval: (t) => { const a = dash.data('avaliacao'); return a.status === 'ok' && Array.isArray(a.data) ? a.data.find((r) => r.Ativo === t) : null; },
+    kind: (t) => {
+      const e = dash.data('empresas'), b = dash.data('bancos'), f = dash.data('fiis');
+      if (f.status === 'ok' && f.data.some((r) => r['FII'] === t)) return 'fii';
+      if (b.status === 'ok' && b.data.some((r) => r['Ação'] === t)) return 'banco';
+      if (e.status === 'ok' && e.data.some((r) => r['Ação'] === t)) return 'empresa';
+      return null;
+    },
+    detail: ['sel-ativo', 'sel-badge', 'ver-dots', 'ver-texto', 'check', 'pos', 'ind', 'alerta', 'lucro-chart', 'relatorio', 'rel-data'],
+    pages: ['inicio', 'carteira', 'oportunidades', 'mercado', 'raio-x'],
+    atual: 'inicio', anterior: 'inicio',
+    show: (id) => {
+      const rc = window.rc;
+      if (!rc.pages.includes(id)) id = 'inicio';
+      if (id !== 'raio-x') rc.anterior = id;
+      rc.atual = id;
+      document.querySelectorAll('.rc-page').forEach((s) => { s.hidden = s.id !== id; });
+      const navId = id === 'raio-x' ? rc.anterior : id;
+      document.querySelectorAll('.rc-navb').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.go === navId)));
+      try { dash.setLink(id); } catch (e) {}
+      const topo = document.querySelector('.rc');
+      if (topo) topo.scrollIntoView({behavior: 'auto', block: 'start'});
+    },
+    open: (t) => {
+      window.rc.sel = t;
+      window.rc.show('raio-x');
+      window.rc.detail.forEach((n) => dash.draw(n));
+    }
+  };
+})();
+</script>
+
+<script>
+(function () {
+  const rc = window.rc;
+  document.querySelectorAll('.rc-mode').forEach((b) => b.addEventListener('click', () => {
+    rc.modo = b.dataset.modo;
+    document.querySelectorAll('.rc-mode').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.rc-modo-txt').forEach((p) => { p.hidden = p.dataset.modoTxt !== rc.modo; });
+    ['avisos', 'oport', 'garimpo-cards', 'garimpo-resumo', 'lista', ...rc.detail.filter((n) => n !== 'sel-ativo')].forEach((n) => dash.draw(n));
+  }));
+  document.querySelectorAll('.rc-refresh').forEach((b) => b.addEventListener('click', () => {
+    ['resumo', 'carteira', 'empresas', 'bancos', 'fiis', 'lucro', 'saude', 'atualizacao', 'relatorios', 'mercado', 'semana', 'agenda', 'garimpo'].forEach((id) => dash.refresh(id));
+  }));
+  dash.draw('upd-cot', (el) => {
+    const d = dash.data('carteira');
+    if (d.status === 'ok' && !d.refreshing && rc.ultimo !== d.data) { rc.ultimo = d.data; rc.lido = new Date(); }
+    el.textContent = d.refreshing || d.status === 'loading' ? 'atualizando…' : rc.lido ? rc.lido.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'}) + ' de ' + rc.lido.toLocaleDateString('pt-BR') : '—';
+  });
+  const upd = (name, label) => dash.draw(name, (el) => {
+    const d = dash.data('atualizacao');
+    const r = d.status === 'ok' ? d.data.find((x) => x.Indicador === label) : null;
+    el.textContent = r && r.Valor != null ? String(r.Valor) : (d.status === 'loading' ? '—' : 'sem data');
+  });
+  upd('upd-ind', 'Indicadores atualizados em');
+  upd('upd-bal', 'Balanços usados');
+  document.querySelectorAll('.rc-tab[data-tab]').forEach((b) => b.addEventListener('click', () => {
+    rc.tab = b.dataset.tab;
+    document.querySelectorAll('.rc-tab[data-tab]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    dash.draw('lista');
+  }));
+  rc.vista = 'compra';
+  document.querySelectorAll('.rc-vista').forEach((b) => b.addEventListener('click', () => {
+    rc.vista = b.dataset.vista;
+    document.querySelectorAll('.rc-vista').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    dash.draw('lista');
+  }));
+
+  const resumoVal = (label, field = 'Valor') => {
+    const d = dash.data('resumo');
+    if (d.status !== 'ok') return {status: d.status};
+    const r = d.data.find((x) => x.Indicador === label);
+    return {status: 'ok', v: r ? r[field] : null};
+  };
+  const kpi = (name, label, field, fmt, toned) => dash.draw(name, (el) => {
+    const r = resumoVal(label, field);
+    if (r.status === 'loading') { el.textContent = '—'; return; }
+    el.textContent = r.status === 'ok' ? fmt(r.v) : 'não carregou';
+    if (toned) { el.classList.remove('rc-up', 'rc-down'); const t = rc.tone(r.v); if (t) el.classList.add(t); }
+  });
+  kpi('lede-valor', 'Valor da carteira', 'Valor', rc.brl);
+  kpi('lede-dia', 'Ganho ou perda hoje', 'Valor', rc.brlS, true);
+  kpi('k-valor', 'Valor da carteira', 'Valor', rc.brl);
+  kpi('k-dia', 'Ganho ou perda hoje', 'Valor', rc.brlS, true);
+  kpi('k-ontem', 'Ganho ou perda no último pregão antes de hoje', 'Valor', rc.brlS, true);
+  kpi('k-ontem-pct', 'Ganho ou perda no último pregão antes de hoje', 'Complemento', (v) => rc.pctS(v, 2), true);
+  kpi('k-res', 'Resultado total contra o preço médio', 'Valor', rc.brlS, true);
+  kpi('k-res-pct', 'Resultado total contra o preço médio', 'Complemento', rc.pctS, true);
+
+  const movers = (name, dir) => dash.draw(name, (ul) => {
+    const d = dash.data('carteira');
+    ul.replaceChildren();
+    const msg = (t) => { const li = document.createElement('li'); li.textContent = t; li.style.color = 'var(--mute)'; ul.append(li); };
+    if (d.status !== 'ok') return msg(d.status === 'loading' ? '—' : 'A carteira não carregou.');
+    const rows = d.data.filter((r) => typeof r['Variação hoje'] === 'number' && (dir > 0 ? r['Variação hoje'] > 0 : r['Variação hoje'] < 0))
+      .sort((a, b) => dir * (b['Variação hoje'] - a['Variação hoje'])).slice(0, 5);
+    if (!rows.length) return msg(dir > 0 ? 'Nenhuma alta ainda. Antes da abertura o Google mostra zero.' : 'Nenhuma queda ainda.');
+    for (const r of rows) {
+      const li = document.createElement('li');
+      const a = document.createElement('span'); a.textContent = r['Ativo'];
+      const p = rc.mark(document.createElement('span'), 'carteira', 'Variação hoje', 'Ativo', r['Ativo']); p.textContent = rc.pctS(r['Variação hoje'], 2); p.className = rc.tone(r['Variação hoje']);
+      const v = rc.mark(document.createElement('span'), 'carteira', 'Ganho ou perda hoje (R$)', 'Ativo', r['Ativo']); v.textContent = rc.brlS(r['Ganho ou perda hoje (R$)']);
+      li.append(a, p, v); ul.append(li);
+    }
+  });
+  movers('altas', 1);
+  movers('quedas', -1);
+
+  dash.draw('oport', (box) => {
+    const a = dash.data('avaliacao');
+    box.replaceChildren();
+    const msg = (t) => { const p = document.createElement('p'); p.className = 'rc-note'; p.textContent = t; box.append(p); };
+    if (a.status === 'loading' || !Array.isArray(a.data)) return msg('—');
+    if (a.status !== 'ok') return msg('Não deu para calcular as oportunidades agora.');
+    const ops = a.data.filter((r) => rc.V(r) === 'Oportunidade' || rc.V(r) === 'Oportunidade com ressalva')
+      .sort((x, y) => (rc.V(x) === rc.V(y) ? (x['Desconto contra a média'] ?? 0) - (y['Desconto contra a média'] ?? 0) : rc.V(x) === 'Oportunidade' ? -1 : 1));
+    if (!ops.length) return msg('Nenhum ativo da carteira passa no checklist com desconto hoje.');
+    for (const r of ops) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-op';
+      b.setAttribute('aria-label', 'Abrir o raio-x de ' + r.Ativo);
+      const top = document.createElement('div'); top.className = 'rc-op-top';
+      const tk = document.createElement('div');
+      const n = document.createElement('div'); n.className = 'rc-op-tk'; n.textContent = r.Ativo;
+      const tp = document.createElement('div'); tp.className = 'rc-op-tp'; tp.textContent = r.Tipo === 'FII' ? 'Fundo imobiliário' : r.Tipo === 'Banco' ? 'Banco, seguradora ou holding' : 'Ação';
+      tk.append(n, tp);
+      const bd = rc.mark(document.createElement('span'), 'avaliacao', 'Veredito ' + rc.modo, 'Ativo', r.Ativo); bd.className = rc.badgeClass(rc.V(r)); bd.textContent = rc.V(r) === 'Oportunidade com ressalva' ? 'Com ressalva' : rc.V(r);
+      top.append(tk, bd);
+      const dots = document.createElement('div'); dots.className = 'rc-dots'; [1, 2, 3, 4, 5].forEach((i) => dots.append(rc.dot(rc.C(r, i))));
+      const p = rc.mark(document.createElement('p'), 'avaliacao', 'Resumo ' + rc.modo, 'Ativo', r.Ativo); p.textContent = rc.R(r);
+      b.append(top, dots, p);
+      b.addEventListener('click', () => rc.open(r.Ativo));
+      box.append(b);
+    }
+  });
+
+  dash.draw('lista', (ul) => {
+    const d = dash.data('carteira');
+    ul.replaceChildren();
+    if (d.status !== 'ok') { const li = document.createElement('li'); li.className = 'rc-note'; li.textContent = d.status === 'loading' ? '—' : 'A carteira não carregou.'; ul.append(li); return; }
+    const tipoTab = {acoes: 'Ação', fiis: 'FII', cripto: 'Cripto', etf: 'ETF', rf: 'Renda fixa'};
+    const hoje = rc.vista === 'hoje';
+    const num = (v) => (typeof v === 'number' ? v : 0);
+    const rows = d.data.filter((r) => rc.tab === 'todos' || r['Tipo'] === tipoTab[rc.tab])
+      .sort((x, y) => (hoje ? Math.abs(num(y['Ganho ou perda hoje (R$)'])) - Math.abs(num(x['Ganho ou perda hoje (R$)'])) : 0)
+        || num(y['Valor atual']) - num(x['Valor atual']));
+    for (const r of rows) {
+      const av = rc.aval(r['Ativo']);
+      const li = document.createElement('li');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-row';
+      b.setAttribute('aria-label', 'Abrir o raio-x de ' + r['Ativo']);
+      const tk = document.createElement('b'); tk.textContent = r['Ativo'];
+      const mid = document.createElement('div'); mid.className = 'rc-dots';
+      if (av) [1, 2, 3, 4, 5].forEach((i) => mid.append(rc.dot(rc.C(av, i))));
+      const right = document.createElement('div'); right.className = 'rc-r';
+      let res, val;
+      if (hoje) {
+        const g = num(r['Ganho ou perda hoje (R$)']);
+        res = rc.mark(document.createElement('span'), 'carteira', 'Ganho ou perda hoje (R$)', 'Ativo', r['Ativo']); res.textContent = rc.brlS(Math.abs(g) < 0.005 ? 0 : g); res.className = Math.abs(g) < 0.005 ? '' : rc.tone(g);
+        val = rc.mark(document.createElement('small'), 'carteira', 'Variação hoje', 'Ativo', r['Ativo']); val.textContent = rc.pctS(num(r['Variação hoje']), 2) + ' hoje';
+      } else {
+        res = rc.mark(document.createElement('span'), 'carteira', 'Resultado (%)', 'Ativo', r['Ativo']); res.textContent = rc.pctS(r['Resultado (%)']); res.className = rc.tone(r['Resultado (%)']);
+        val = rc.mark(document.createElement('small'), 'carteira', 'Valor atual', 'Ativo', r['Ativo']); val.textContent = rc.brl(r['Valor atual']);
+      }
+      right.append(res, val);
+      const chev = document.createElement('span'); chev.className = 'rc-chev'; chev.setAttribute('aria-hidden', 'true');
+      const abre = r['Tipo'] === 'Ação' || r['Tipo'] === 'FII';
+      chev.textContent = abre ? '›' : '';
+      b.append(tk, mid, right, chev);
+      if (!abre) { b.disabled = true; b.removeAttribute('aria-label'); } else b.addEventListener('click', () => rc.open(r['Ativo']));
+      li.append(b); ul.append(li);
+    }
+  });
+
+  dash.draw('sel-ativo', (sel) => {
+    const d = dash.data('carteira');
+    if (d.status !== 'ok') { sel.replaceChildren(new Option('Carregando…', '')); return; }
+    const acoes = d.data.filter((r) => r['Tipo'] === 'Ação').map((r) => r['Ativo']).sort();
+    const fiis = d.data.filter((r) => r['Tipo'] === 'FII').map((r) => r['Ativo']).sort();
+    const g1 = document.createElement('optgroup'); g1.label = 'Ações'; acoes.forEach((t) => g1.append(new Option(t, t)));
+    const g2 = document.createElement('optgroup'); g2.label = 'FIIs'; fiis.forEach((t) => g2.append(new Option(t, t)));
+    sel.replaceChildren(g1, g2);
+    if (![...acoes, ...fiis].includes(rc.sel)) rc.sel = acoes[0] || fiis[0];
+    sel.value = rc.sel;
+    sel.onchange = () => { rc.sel = sel.value; rc.detail.filter((n) => n !== 'sel-ativo').forEach((n) => dash.draw(n)); };
+  });
+
+  dash.draw('sel-badge', (el) => {
+    const av = rc.aval(rc.sel);
+    el.dataset.where = 'Ativo=' + rc.enc(rc.sel); el.dataset.field = 'Veredito ' + rc.modo;
+    el.className = av ? rc.badgeClass(rc.V(av)) : 'rc-badge rc-b-sem';
+    el.textContent = av ? rc.V(av) : '—';
+  });
+  dash.draw('ver-dots', (el) => {
+    el.replaceChildren();
+    const av = rc.aval(rc.sel);
+    if (av) [1, 2, 3, 4, 5].forEach((i) => el.append(rc.dot(rc.C(av, i))));
+  });
+  dash.draw('ver-texto', (el) => {
+    const av = rc.aval(rc.sel);
+    el.dataset.where = 'Ativo=' + rc.enc(rc.sel); el.dataset.field = 'Resumo ' + rc.modo;
+    el.textContent = av ? rc.R(av) : '—';
+  });
+
+  const expl = {
+    'Negócio bom há anos': 'Sem prejuízo nos últimos 5 anos, ROE de pelo menos 10% e lucro de 12 meses perto da média.',
+    'Balanço aguenta crise': 'Dívida sob controle; nos bancos, Basileia com folga sobre o mínimo.',
+    'Trata bem o acionista': 'Paga pelo menos 40% do lucro e rende 5% ao ano ou mais, na média.',
+    'Sem problema concreto': 'Nenhum calote, corte de dividendos ou prejuízo recente nos relatórios.',
+    'Preço com margem': 'Pelo menos 20% abaixo do preço teto e abaixo da própria média.',
+    'Imóveis ocupados': 'Vacância física abaixo de 5%.',
+    'Patrimônio preservado': 'Patrimônio por cota estável ou subindo em 12 meses.',
+    'Paga bem': 'Dividend yield de 12 meses de pelo menos 8%.',
+    'Negócio crescendo': 'Sem prejuízo em 5 anos, ROE de pelo menos 10% e lucro de 12 meses acima da média de 5 anos.',
+    'Reinveste bem (ROE)': 'ROE de pelo menos 15%: transforma em lucro o que não distribui.',
+    'Preço abaixo da média': 'P/L ou P/VP pelo menos 15% abaixo da própria média de 5 anos.',
+    'Preço abaixo da média FII': 'P/VP pelo menos 10% abaixo da média de 5 anos.'
+  };
+  dash.draw('check', (ul) => {
+    ul.replaceChildren();
+    const av = rc.aval(rc.sel);
+    if (!av) { const li = document.createElement('li'); li.textContent = '—'; ul.append(li); return; }
+    [1, 2, 3, 4, 5].forEach((i) => {
+      const li = document.createElement('li');
+      const nome = rc.N(av, i);
+      const t = rc.mark(document.createElement('span'), 'avaliacao', rc.modo + ' ' + i, 'Ativo', rc.sel);
+      t.textContent = nome;
+      const s = document.createElement('small'); s.textContent = expl[av.Tipo === 'FII' && nome === 'Preço abaixo da média' ? 'Preço abaixo da média FII' : nome] || '';
+      const box = document.createElement('div'); box.append(t, s);
+      li.append(rc.dot(rc.C(av, i)), box); ul.append(li);
+    });
+  });
+
+  const kv = (dl, label, node) => { const dt = document.createElement('dt'); dt.textContent = label; const dd = document.createElement('dd'); dd.append(node); dl.append(dt, dd); };
+  dash.draw('pos', (dl) => {
+    const d = dash.data('carteira');
+    dl.replaceChildren();
+    if (d.status !== 'ok') { kv(dl, d.status === 'loading' ? 'Carregando' : 'Não carregou', document.createTextNode('—')); return; }
+    const r = d.data.find((x) => x['Ativo'] === rc.sel);
+    if (!r) return;
+    const f = [['Quantidade', 'Quantidade', (v) => v], ['Preço médio', 'Preço médio', rc.brl], ['Cotação', 'Cotação', rc.brl], ['Hoje', 'Variação hoje', (v) => rc.pctS(v, 2)],
+      ['Valor atual', 'Valor atual', rc.brl], ['Resultado', 'Resultado (R$)', rc.brlS], ['Resultado (%)', 'Resultado (%)', rc.pctS], ['Peso na carteira', 'Peso', rc.pct]];
+    for (const [lab, col, fmt] of f) {
+      const s = rc.mark(document.createElement('span'), 'carteira', col, 'Ativo', rc.sel);
+      s.textContent = fmt(r[col]);
+      if (/Resultado|Variação/.test(col)) s.className = rc.tone(r[col]);
+      kv(dl, lab, s);
+    }
+  });
+
+  const indFields = {
+    empresa: ['Lucro por ação 12m', 'P/L', 'P/L médio 5 anos', 'P/VP', 'P/VP médio 5 anos', 'ROE 12m', 'Lucro 12m contra a média de 5 anos', 'Dívida líquida / EBITDA', 'Dividend yield 12m', 'Dividend yield médio 5 anos', 'Payout médio 5 anos', 'Preço teto projetivo', 'COTACAO', 'Margem de segurança'],
+    banco: ['Lucro por ação 12m', 'P/L', 'P/L médio 5 anos', 'P/VP', 'P/VP médio 5 anos', 'ROE 12m', 'Lucro 12m contra a média de 5 anos', 'Índice de Basileia', 'Inadimplência acima de 90 dias', 'Dividend yield 12m', 'Dividend yield médio 5 anos', 'Payout médio 5 anos', 'Preço teto projetivo', 'COTACAO', 'Margem de segurança'],
+    fii: ['Patrimônio por cota', 'COTACAO', 'P/VP', 'P/VP médio 5 anos', 'P/VP contra a média', 'Proventos 12m por cota', 'Dividend yield 12m', 'Dividend yield médio 5 anos', 'Vacância física', 'Variação do patrimônio em 12 meses']
+  };
+  const src = {empresa: ['empresas', 'Ação', 'Alertas'], banco: ['bancos', 'Ação', 'Alertas'], fii: ['fiis', 'FII', 'Observação']};
+  const fmtField = (f, v) => typeof v !== 'number' ? (v ?? '—') : /contra|Variação|Margem/.test(f) ? rc.pctS(v, 0) : /^P\/|EBITDA/.test(f) ? rc.x(v) : /yield|ROE|Payout|Basileia|Inadimpl|Vacância/.test(f) ? rc.pct(v) : rc.brl(v);
+  const rowOf = (k) => { const [ds, key] = src[k]; const d = dash.data(ds); return d.status === 'ok' ? d.data.find((r) => r[key] === rc.sel) : null; };
+  // nota de cada indicador: [cor, referência]; cor null = só referência, sem bolinha
+  const faixa = (v, bom, medio, maiorMelhor = true) => typeof v !== 'number' ? 'sem dado'
+    : maiorMelhor ? (v >= bom ? 'verde' : v >= medio ? 'amarelo' : 'vermelho') : (v <= bom ? 'verde' : v <= medio ? 'amarelo' : 'vermelho');
+  const nota = (f, v, r, k) => {
+    const pontual = String(r['Efeito não recorrente no lucro 12m'] || '') === 'Sim';
+    const leve = /Energia|Saneamento/.test(String(r['Setor'] || ''));
+    switch (f) {
+      case 'Lucro por ação 12m': return [typeof v === 'number' ? (v > 0 ? 'verde' : 'vermelho') : 'sem dado', 'Lucro dos últimos 12 meses dividido por ação.'];
+      case 'P/L':
+        if (pontual) return ['amarelo', 'Distorcido pela queda pontual do lucro: olhe o P/VP.'];
+        return [faixa(r['P/L contra a média'], -0.10, 0.10, false), 'Anos de lucro que o preço paga. Verde se estiver pelo menos 10% abaixo da média dela.'];
+      case 'P/VP': return k === 'fii' ? [null, 'Abaixo de 1 = cota mais barata que o patrimônio do fundo.'] : [faixa(r['P/VP contra a média'], -0.10, 0.10, false), 'Preço contra o patrimônio. Verde se estiver pelo menos 10% abaixo da média dela.'];
+      case 'P/L médio 5 anos': case 'P/VP médio 5 anos': return [null, 'Referência: a média dela nos últimos 5 anos.'];
+      case 'ROE 12m': return [pontual ? 'amarelo' : faixa(v, 0.15, 0.10), pontual ? 'Distorcido pela queda pontual do lucro.' : 'Lucro sobre o patrimônio. Acima de 15% é ótimo; abaixo de 10% é fraco.'];
+      case 'Lucro 12m contra a média de 5 anos': return [pontual ? 'amarelo' : faixa(v, 0, -0.2), 'Lucro do último ano contra a média dos últimos 5.'];
+      case 'Dívida líquida / EBITDA':
+        if (typeof v === 'number' && v < 0) return ['verde', 'Tem mais caixa do que dívida.'];
+        return leve ? [faixa(v, 3.5, 4.5, false), 'Anos de geração de caixa para pagar a dívida. Em energia e saneamento, até 3,5x é confortável.']
+          : [faixa(v, 2, 3.5, false), 'Anos de geração de caixa para pagar a dívida. Até 2x é confortável; acima de 3,5x preocupa.'];
+      case 'Índice de Basileia': return [faixa(v, 0.14, 0.11), 'Folga de capital do banco. Mínimo do Banco Central: 10,5%.'];
+      case 'Inadimplência acima de 90 dias': return [faixa(v, 0.03, 0.05, false), 'Empréstimos com mais de 90 dias de atraso. Até 3% é saudável.'];
+      case 'Dividend yield 12m': return k === 'fii' ? [faixa(v, 0.08, 0.06), 'Rendimento dos últimos 12 meses. Acima de 8% é bom para FII.'] : [faixa(v, 0.06, 0.04), 'Dividendos dos últimos 12 meses sobre o preço. Acima de 6% é bom para renda.'];
+      case 'Dividend yield médio 5 anos': return k === 'fii' ? [null, 'Referência: média dos últimos 5 anos.'] : [faixa(v, 0.06, 0.04), 'Média dos últimos 5 anos.'];
+      case 'Payout médio 5 anos': return [faixa(v, 0.40, 0.25), 'Quanto do lucro vira dividendo. Acima de 40% é bom para renda.'];
+      case 'Preço teto projetivo': return [null, 'Lucro por ação × payout ÷ 6% de dividend yield desejado.'];
+      case 'COTACAO': return [null, k === 'fii' ? 'Preço da cota hoje.' : 'Preço de hoje, para comparar com o teto acima.'];
+      case 'Margem de segurança': return [faixa(v, 0.20, 0), 'Quanto o preço teto está acima da cotação. Mínimo de 20%.'];
+      case 'P/VP contra a média': return [faixa(v, -0.10, 0, false), 'Verde se estiver pelo menos 10% abaixo da média de 5 anos.'];
+      case 'Vacância física': return typeof v === 'number' ? [faixa(v, 0.05, 0.10, false), 'Área vaga. Abaixo de 5% é saudável.'] : [null, 'Não se aplica a fundo de papel ou de terras.'];
+      case 'Variação do patrimônio em 12 meses': return [faixa(v, 0, -0.03), 'Patrimônio por cota subindo ou estável é bom sinal.'];
+      case 'Proventos 12m por cota': return [null, 'Soma dos rendimentos dos últimos 12 meses.'];
+      case 'Patrimônio por cota': return [null, 'Valor dos imóveis ou títulos por cota, informado à CVM.'];
+      default: return [null, ''];
+    }
+  };
+
+  dash.draw('ind', (dl) => {
+    dl.replaceChildren();
+    const k = rc.kind(rc.sel);
+    if (!k) { kv(dl, 'Carregando', document.createTextNode('—')); return; }
+    const r = rowOf(k); if (!r) return;
+    const [ds, key] = src[k];
+    const cart = dash.data('carteira');
+    const pos = cart.status === 'ok' ? cart.data.find((x) => x['Ativo'] === rc.sel) : null;
+    for (const f of indFields[k]) {
+      let s, v;
+      if (f === 'COTACAO') {
+        v = pos ? pos['Cotação'] : null;
+        s = rc.mark(document.createElement('span'), 'carteira', 'Cotação', 'Ativo', rc.sel); s.textContent = rc.brl(v);
+      } else {
+        v = r[f];
+        s = rc.mark(document.createElement('span'), ds, f, key, rc.sel); s.textContent = fmtField(f, v);
+      }
+      const [cor, ref] = nota(f, v, r, k);
+      const dt = document.createElement('dt');
+      const t = document.createElement('span'); t.textContent = f === 'COTACAO' ? 'Cotação hoje' : f.replace(' contra a média de 5 anos', ' contra a média 5a');
+      dt.append(t);
+      if (ref) { const sm = document.createElement('small'); sm.textContent = ref; dt.append(sm); }
+      const dd = document.createElement('dd');
+      dd.append(s);
+      if (cor) dd.append(rc.dot(cor));
+      if (f === 'COTACAO') dt.classList.add('rc-kv-cot');
+      dl.append(dt, dd);
+    }
+  });
+
+  dash.draw('alerta', (p) => {
+    const k = rc.kind(rc.sel);
+    const r = k ? rowOf(k) : null;
+    const t = r ? String(r[src[k][2]] || '') : '';
+    p.hidden = !t || t === 'Nenhum';
+    p.textContent = t ? '⚠ ' + t : '';
+  });
+
+  dash.draw('lucro-chart', (box) => {
+    box.replaceChildren();
+    const l = dash.data('lucro');
+    const msg = (t) => { const p = document.createElement('p'); p.className = 'rc-note'; p.textContent = t; box.append(p); };
+    if (rc.kind(rc.sel) === 'fii') return msg('Fundos imobiliários não têm lucro trimestral nesta conta: veja patrimônio e proventos nos indicadores.');
+    if (l.status === 'loading') return msg('—');
+    if (l.status !== 'ok') return msg('O lucro trimestral não carregou.');
+    const row = l.data.find((x) => x['Ação'] === rc.sel);
+    if (!row) return msg('Sem dados trimestrais para este ativo.');
+    const data = rc.qcols(row).map((c) => ({c, v: row[c]})).filter((d) => typeof d.v === 'number');
+    const W = Math.max(280, box.clientWidth), H = 220, m = {t: 22, r: 6, b: 26, l: 6};
+    const x = d3.scaleBand().domain(data.map((d) => d.c)).range([m.l, W - m.r]).padding(0.28);
+    const y = d3.scaleLinear().domain(d3.extent([0, ...data.map((d) => d.v)])).nice().range([H - m.b, m.t]);
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `Lucro trimestral de ${rc.sel} nos últimos 8 trimestres`);
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', '#4a3e18');
+    const fmt = (v) => v.toLocaleString('pt-BR', {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1});
+    const tip = d3.select(box).append('div').attr('class', 'rc-tip').style('opacity', 0);
+    const g = svg.selectAll('g.b').data(data).join('g').attr('class', 'b');
+    g.append('rect').attr('x', (d) => x(d.c)).attr('width', x.bandwidth()).attr('rx', 4)
+      .attr('y', (d) => y(Math.max(0, d.v))).attr('height', (d) => Math.max(1, Math.abs(y(d.v) - y(0))))
+      .style('fill', (d) => d.v < 0 ? '#ff7b72' : '#d4af37')
+      .attr('data-source', 'lucro').attr('data-field', (d) => d.c).attr('data-where', 'Ação=' + rc.enc(rc.sel))
+      .on('mousemove', (ev, d) => { const [px, py] = d3.pointer(ev, box); tip.style('opacity', 1).style('left', Math.min(px + 10, W - 150) + 'px').style('top', (py - 32) + 'px').text(`${d.c}: R$ ${fmt(d.v)} milhões`); })
+      .on('mouseleave', () => tip.style('opacity', 0));
+    g.append('text').attr('x', (d) => x(d.c) + x.bandwidth() / 2).attr('y', (d) => d.v >= 0 ? y(d.v) - 5 : y(d.v) + 13).attr('text-anchor', 'middle').text((d) => fmt(d.v));
+    svg.append('g').selectAll('text').data(data).join('text').attr('x', (d) => x(d.c) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text((d) => d.c);
+  });
+
+  dash.draw('relatorio', (p) => {
+    const d = dash.data('relatorios');
+    if (d.status !== 'ok') { p.textContent = d.status === 'loading' ? '—' : 'O relatório não carregou.'; return; }
+    const r = d.data.find((x) => x.ticker === rc.sel);
+    p.dataset.where = 'ticker=' + rc.enc(rc.sel);
+    p.textContent = r ? r.texto : 'Ainda não escrevi um relatório para este ativo.';
+  });
+  dash.draw('rel-data', (s) => {
+    const d = dash.data('relatorios');
+    const r = d.status === 'ok' ? d.data.find((x) => x.ticker === rc.sel) : null;
+    s.textContent = r ? '· ' + r.data : '';
+  });
+
+  dash.draw('saude', (box) => {
+    const d = dash.data('saude');
+    box.replaceChildren();
+    if (d.status !== 'ok') { const p = document.createElement('p'); p.className = 'rc-note'; p.textContent = d.status === 'loading' ? '—' : 'Não carregou.'; box.append(p); return; }
+    for (const r of d.data) {
+      const c = document.createElement('div'); c.className = 'rc-box rc-health-card';
+      const h = document.createElement('h3'); h.textContent = r['Banco'];
+      const st = rc.mark(document.createElement('span'), 'saude', 'Situação', 'Banco', r['Banco']); st.className = /Saud/.test(r['Situação']) ? 'rc-badge rc-b-op' : 'rc-badge rc-b-nao'; st.textContent = r['Situação'];
+      h.append(st);
+      const dl = document.createElement('dl'); dl.className = 'rc-kv'; dl.style.marginTop = '10px'; dl.style.minHeight = '0';
+      const f = [['Basileia', 'Índice de Basileia', (v) => typeof v === 'number' ? rc.pct(v) : 'não divulgada'], ['Inadimplência +90 dias', 'Inadimplência acima de 90 dias', rc.pct], ['Lucro 3T26', 'Lucro do 3T26', (v) => v], ['Lucro 3T25', 'Lucro do 3T25', (v) => v]];
+      for (const [lab, col, fmt] of f) { const s = rc.mark(document.createElement('span'), 'saude', col, 'Banco', r['Banco']); s.textContent = fmt(r[col]); kv(dl, lab, s); }
+      const p = rc.mark(document.createElement('p'), 'saude', 'Observação', 'Banco', r['Banco']); p.textContent = r['Observação'] || '';
+      c.append(h, dl, p); box.append(c);
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const rc = window.rc;
+
+  // navegação entre telas
+  document.querySelectorAll('.rc-navb').forEach((b) => b.addEventListener('click', () => rc.show(b.dataset.go)));
+  document.querySelectorAll('.rc-back').forEach((b) => b.addEventListener('click', () => rc.show(rc.anterior || 'inicio')));
+  const alvo = (location.hash || '').replace('#', '');
+  if (rc.pages.includes(alvo) && alvo !== 'raio-x') rc.show(alvo);
+
+  // impressão: todas as telas, uma por página
+  window.addEventListener('beforeprint', () => { document.querySelectorAll('.rc-page').forEach((s) => { s.hidden = false; }); });
+  window.addEventListener('afterprint', () => rc.show(rc.atual));
+
+  const nomeTipo = {'Ação': 'Ações', 'FII': 'FIIs', 'ETF': 'ETF', 'Cripto': 'Cripto', 'Renda fixa': 'Renda fixa'};
+  const corTipo = {'Ação': '#f2d27a', 'FII': '#d4af37', 'ETF': '#8a7224', 'Cripto': '#e8a33d', 'Renda fixa': '#6f6a5e'};
+  const brl0 = (n) => typeof n === 'number' ? n.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL', maximumFractionDigits: 0}) : '—';
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+  // ganho do dia por tipo
+  dash.draw('dia-tipos', (ul) => {
+    const d = dash.data('tipos');
+    ul.replaceChildren();
+    if (d.status !== 'ok' || !Array.isArray(d.data)) { const li = el('li'); li.textContent = d.status === 'loading' ? '—' : 'Não carregou.'; ul.append(li); return; }
+    // renda fixa não varia no dia a dia da planilha; quem mais mexeu na carteira vem primeiro
+    const rows = d.data.filter((r) => r.Tipo !== 'Renda fixa').sort((a, b) => Math.abs(b.Hoje) - Math.abs(a.Hoje));
+    for (const r of rows) {
+      const li = el('li');
+      const n = el('span'); n.textContent = nomeTipo[r.Tipo] || r.Tipo;
+      const zero = (x) => (Math.abs(x) < 0.00005 ? 0 : x);
+      const p = rc.mark(el('span'), 'tipos', 'Hoje (%)', 'Tipo', r.Tipo); p.textContent = rc.pctS(zero(r['Hoje (%)']), 2);
+      const v = rc.mark(el('span'), 'tipos', 'Hoje', 'Tipo', r.Tipo); v.textContent = rc.brlS(Math.abs(r.Hoje) < 0.005 ? 0 : r.Hoje);
+      const t = rc.tone(r.Hoje); if (t && Math.abs(r.Hoje) >= 0.005) { p.className = t; v.className = t; }
+      li.append(n, p, v); ul.append(li);
+    }
+  });
+
+  // divisão da carteira: barra e legenda
+  dash.draw('divisao', (box) => {
+    const d = dash.data('tipos');
+    box.replaceChildren();
+    if (d.status !== 'ok' || !Array.isArray(d.data)) { box.textContent = '—'; return; }
+    const bar = el('div', 'rc-bar'); bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', 'Divisão: ' + d.data.map((r) => (nomeTipo[r.Tipo] || r.Tipo) + ' ' + rc.pct(r.Peso, 0)).join(', '));
+    const leg = el('ul', 'rc-leg');
+    for (const r of d.data) {
+      const seg = el('span'); seg.style.width = (r.Peso * 100) + '%'; seg.style.background = corTipo[r.Tipo] || '#555'; bar.append(seg);
+      const li = el('li'); const i = el('i'); i.style.background = corTipo[r.Tipo] || '#555';
+      const b = rc.mark(el('b'), 'tipos', 'Peso', 'Tipo', r.Tipo); b.textContent = rc.pct(r.Peso, 0);
+      const v = rc.mark(el('span'), 'tipos', 'Valor', 'Tipo', r.Tipo); v.textContent = brl0(r.Valor);
+      li.append(i, b, document.createTextNode(' ' + (nomeTipo[r.Tipo] || r.Tipo) + ' · '), v);
+      leg.append(li);
+    }
+    box.append(bar, leg);
+  });
+
+  // proventos estimados
+  const rendaKpi = (name, field) => dash.draw(name, (b) => {
+    const d = dash.data('renda12m');
+    const r = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+    b.textContent = r ? brl0(r[field]) : '—';
+  });
+  rendaKpi('renda-total', 'Renda em 12 meses');
+  rendaKpi('renda-mes', 'Por mês');
+
+  // datas da agenda
+  const hojeIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const somaDias = (iso, n) => { const [y, m, dd] = iso.split('-').map(Number); const d = new Date(y, m - 1, dd + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const diaDe = (r) => String(r['Dia'] || '').replace(/^'/, '').slice(0, 10);
+
+  // avisos do dia: no máximo 3
+  dash.draw('avisos', (ul) => {
+    ul.replaceChildren();
+    const ag = dash.data('agenda'), ca = dash.data('carteira'), av = dash.data('avaliacao');
+    const out = [];
+    const add = (tom, icone, partes, detalhe) => out.push({tom, icone, partes, detalhe});
+    const hoje = hojeIso();
+    if (ag.status === 'ok') {
+      const prox = ag.data.filter((r) => diaDe(r) >= hoje && diaDe(r) <= somaDias(hoje, 3)).sort((a, b) => diaDe(a) < diaDe(b) ? -1 : 1)[0];
+      if (prox) {
+        const q = rc.mark(el('b'), 'agenda', 'Quando', 'Dia', diaDe(prox)); q.textContent = prox['Quando'] + ': ';
+        const e = rc.mark(el('span'), 'agenda', 'Evento', 'Dia', diaDe(prox)); e.textContent = prox['Evento'];
+        add('gold', '◷', [q, e], prox['O que pode mexer na sua carteira']);
+      }
+    }
+    if (ca.status === 'ok') {
+      const fortes = ca.data.filter((r) => typeof r['Variação hoje'] === 'number' && Math.abs(r['Variação hoje']) >= 0.03)
+        .sort((a, b) => Math.abs(b['Variação hoje']) - Math.abs(a['Variação hoje'])).slice(0, 3);
+      if (fortes.length) {
+        const partes = [];
+        fortes.forEach((r, i) => {
+          if (i) partes.push(document.createTextNode(', '));
+          partes.push(document.createTextNode(r['Ativo'] + ' '));
+          const p = rc.mark(el('span'), 'carteira', 'Variação hoje', 'Ativo', r['Ativo']); p.textContent = rc.pctS(r['Variação hoje'], 1); p.className = rc.tone(r['Variação hoje']);
+          partes.push(p);
+        });
+        const sobe = fortes[0]['Variação hoje'] > 0;
+        add(sobe ? 'up' : 'down', sobe ? '↑' : '↓', [el('b', null, 'Movimento forte hoje: '), ...partes], 'Variação de 3% ou mais num dia. Antes de agir, veja se saiu notícia ou se é só o mercado todo.');
+      }
+    }
+    if (av.status === 'ok' && Array.isArray(av.data)) {
+      const ops = av.data.filter((r) => rc.V(r) === 'Oportunidade' || rc.V(r) === 'Oportunidade com ressalva').map((r) => r.Ativo);
+      if (ops.length) add('gold', '★', [el('b', null, ops.length === 1 ? '1 oportunidade pelo checklist: ' : ops.length + ' oportunidades pelo checklist: '), document.createTextNode(ops.join(', '))], 'Modo ' + rc.modo.toLowerCase() + '. Veja os detalhes na aba Oportunidades.');
+      const prob = av.data.filter((r) => rc.C(r, 4) === 'vermelho').map((r) => r.Ativo);
+      if (prob.length) add('warn', '!', [el('b', null, 'Com problema concreto nos relatórios: '), document.createTextNode(prob.join(', '))], 'Pelo checklist, não passam até o problema se resolver.');
+    }
+    if (!out.length) {
+      const li = el('li'); li.append(el('span', 'rc-ic', '✓'), el('div', null, ag.status === 'loading' || ca.status === 'loading' ? '—' : 'Nada pedindo atenção hoje.'));
+      ul.append(li); return;
+    }
+    for (const a of out.slice(0, 3)) {
+      const li = el('li', 't-' + a.tom);
+      const tx = el('div'); a.partes.forEach((p) => tx.append(p));
+      if (a.detalhe) tx.append(el('small', null, a.detalhe));
+      li.append(el('span', 'rc-ic', a.icone), tx);
+      ul.append(li);
+    }
+  });
+
+  dash.draw('upd-merc', (b) => {
+    const d = dash.data('mercado');
+    const r = d.status === 'ok' ? d.data.find((x) => x['Indicador'] === 'Atualizado em') : null;
+    b.textContent = r && r['Valor'] != null ? String(r['Valor']) : (d.status === 'loading' ? '—' : 'sem data');
+  });
+
+  // indicadores de mercado
+  const fmtMerc = (nome, v) => {
+    if (typeof v !== 'number') return v ?? '—';
+    if (/Selic|Infla/.test(nome)) return rc.pct(v, 2);
+    if (/Dólar/.test(nome)) return rc.brl(v);
+    return v.toLocaleString('pt-BR', {maximumFractionDigits: 0}) + ' pts';
+  };
+  const diarios = /^(Dólar|Ibovespa|IFIX)$/;
+  dash.draw('mercado-ind', (box) => {
+    const d = dash.data('mercado');
+    box.replaceChildren();
+    if (d.status !== 'ok') { box.append(el('p', 'rc-note', d.status === 'loading' ? '—' : 'Os dados de mercado não carregaram.')); return; }
+    for (const r of d.data.filter((x) => x['Indicador'] && x['Indicador'] !== 'Atualizado em' && !diarios.test(x['Indicador']))) {
+      const nome = r['Indicador'];
+      const c = el('div', 'rc-box');
+      const v = rc.mark(el('div', 'rc-v' + (typeof r['Valor'] === 'number' ? '' : ' txt')), 'mercado', 'Valor', 'Indicador', nome);
+      v.textContent = fmtMerc(nome, r['Valor']);
+      c.append(el('small', null, nome), v);
+      if (typeof r['Variação hoje'] === 'number') {
+        const ch = rc.mark(el('div', 'rc-chg'), 'mercado', 'Variação hoje', 'Indicador', nome);
+        ch.textContent = rc.pctS(r['Variação hoje'], 2) + ' hoje'; const t = rc.tone(r['Variação hoje']); if (t) ch.classList.add(t);
+        c.append(ch);
+      }
+      if (r['Referência']) c.append(el('div', 'rc-ref', r['Referência']));
+      if (r['O que significa para você']) c.append(el('div', 'rc-sig', r['O que significa para você']));
+      box.append(c);
+    }
+  });
+
+  // agenda: dos últimos 3 dias em diante
+  dash.draw('agenda-lista', (ul) => {
+    const d = dash.data('agenda');
+    ul.replaceChildren();
+    if (d.status !== 'ok') { ul.append(el('li', null, d.status === 'loading' ? '—' : 'A agenda não carregou.')); return; }
+    const hoje = hojeIso(), desde = somaDias(hoje, -3);
+    const rows = d.data.filter((r) => diaDe(r) >= desde).sort((a, b) => diaDe(a) < diaDe(b) ? -1 : 1).slice(0, 10);
+    if (!rows.length) { ul.append(el('li', null, 'Nenhum evento registrado para os próximos dias.')); return; }
+    for (const r of rows) {
+      const li = el('li', diaDe(r) === hoje ? 'hoje' : '');
+      const q = rc.mark(el('div', 'rc-when'), 'agenda', 'Quando', 'Dia', diaDe(r)); q.textContent = r['Quando'];
+      const tx = el('div');
+      const ev = rc.mark(el('b'), 'agenda', 'Evento', 'Dia', diaDe(r)); ev.textContent = r['Evento'];
+      tx.append(ev);
+      if (r['O que pode mexer na sua carteira']) { const s = rc.mark(el('small'), 'agenda', 'O que pode mexer na sua carteira', 'Dia', diaDe(r)); s.textContent = r['O que pode mexer na sua carteira']; tx.append(s); }
+      li.append(q, tx); ul.append(li);
+    }
+  });
+
+  // semana atual e placar
+  const fechada = (r) => r['Acertou?'] === 'Sim' || r['Acertou?'] === 'Não';
+  dash.onData(() => {
+    const d = dash.data('semana');
+    const temFechada = d.status === 'ok' && d.data.some(fechada);
+    const temAlguma = d.status === 'ok' && d.data.length > 0;
+    document.querySelectorAll('#placar-vazio').forEach((p) => { p.hidden = temAlguma || d.status === 'loading'; });
+    document.querySelectorAll('#placar-resumo, #placar-tabela').forEach((x) => { x.hidden = !temFechada; });
+  });
+  dash.draw('semana-atual', (box) => {
+    const d = dash.data('semana');
+    box.replaceChildren();
+    if (d.status !== 'ok') { if (d.status === 'loading') box.textContent = '—'; return; }
+    const aberta = d.data.filter((r) => !fechada(r)).slice(-1)[0];
+    if (!aberta) return;
+    const c = el('div', 'rc-box');
+    c.append(el('small', null, 'Semana de ' + aberta['Semana']));
+    const p = rc.mark(el('div', 'rc-op-tk'), 'semana', 'Perspectiva', 'Semana', aberta['Semana']); p.textContent = aberta['Perspectiva'] || '—';
+    c.append(p);
+    if (aberta['Motivo']) { const m = rc.mark(el('p', 'rc-note'), 'semana', 'Motivo', 'Semana', aberta['Semana']); m.style.margin = '6px 0 0'; m.textContent = aberta['Motivo']; c.append(m); }
+    if (aberta['Riscos listados']) {
+      const t = el('p', 'rc-note'); t.style.margin = '8px 0 0';
+      const b = el('b', null, 'Riscos: '); b.style.color = 'var(--amb)'; b.style.fontWeight = '500';
+      const s = rc.mark(el('span'), 'semana', 'Riscos listados', 'Semana', aberta['Semana']); s.textContent = aberta['Riscos listados'];
+      t.append(b, s); c.append(t);
+    }
+    box.append(c);
+  });
+  const placarNum = (name, campo) => dash.draw(name, (b) => {
+    const d = dash.data('placar');
+    const r = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+    b.textContent = r && typeof r[campo] === 'number' ? rc.pct(r[campo], 0) : '—';
+  });
+  placarNum('pl-acertos', 'Taxa de acerto');
+  placarNum('pl-normais', 'Taxa sem fato extraordinário');
+  placarNum('pl-base', 'Taxa do chute sempre alta');
+  const placarTxt = (name, a, n) => dash.draw(name, (em) => {
+    const d = dash.data('placar');
+    const r = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+    em.replaceChildren();
+    if (!r) { em.textContent = '—'; return; }
+    const x = rc.mark(el('span'), 'placar', a, null); x.dataset.row = '0'; x.textContent = r[a];
+    const y = rc.mark(el('span'), 'placar', n, null); y.dataset.row = '0'; y.textContent = r[n];
+    em.append(x, document.createTextNode(' de '), y, document.createTextNode(' semanas'));
+  });
+  placarTxt('pl-acertos-txt', 'Acertos', 'Semanas fechadas');
+  placarTxt('pl-normais-txt', 'Acertos sem fato extraordinário', 'Semanas sem fato extraordinário');
+  dash.draw('placar-linhas', (tb) => {
+    const d = dash.data('semana');
+    tb.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data.filter(fechada).slice().reverse()) {
+      const tr = el('tr');
+      const ib = typeof r['Ibovespa na semana'] === 'number' ? rc.pctS(r['Ibovespa na semana'], 1) : '—';
+      const cel = [r['Semana'], r['Perspectiva'], ib, r['Acertou?'], r['Fato fora do previsto'] || '—'];
+      cel.forEach((t, i) => { const td = el('td', null, t); if (i === 2) { const k = rc.tone(r['Ibovespa na semana']); if (k) td.className = k; } if (i === 3) td.className = t === 'Sim' ? 'rc-up' : 'rc-down'; tr.append(td); });
+      tb.append(tr);
+    }
+  });
+
+  // variação da carteira hoje
+  const diaPct = (name) => dash.draw(name, (s) => {
+    const d = dash.data('dia');
+    const r = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+    s.classList.remove('rc-up', 'rc-down');
+    if (!r) { s.textContent = '—'; return; }
+    const v = Math.abs(r['Variação da carteira hoje']) < 0.00005 ? 0 : r['Variação da carteira hoje'];
+    s.textContent = rc.pctS(v, 2); const t = rc.tone(v); if (t) s.classList.add(t);
+  });
+  diaPct('lede-dia-pct'); diaPct('k-dia-pct');
+
+  // comparação com os índices
+  dash.draw('k-dia-comp', (em) => {
+    const d = dash.data('mercado');
+    em.replaceChildren();
+    if (d.status !== 'ok') { em.textContent = '—'; return; }
+    ['Ibovespa', 'IFIX'].forEach((n, i) => {
+      const r = d.data.find((x) => x['Indicador'] === n);
+      if (!r || typeof r['Variação hoje'] !== 'number') return;
+      if (em.childNodes.length) em.append(document.createTextNode(' · '));
+      em.append(document.createTextNode(n + ' '));
+      const s = rc.mark(el('span'), 'mercado', 'Variação hoje', 'Indicador', n); s.textContent = rc.pctS(r['Variação hoje'], 2);
+      const t = rc.tone(r['Variação hoje']); if (t) s.className = t;
+      em.append(s);
+    });
+    if (!em.childNodes.length) em.textContent = '—';
+  });
+
+  // mercado hoje: índices, dólar e bitcoin
+  dash.draw('mercado-hoje', (box) => {
+    const m = dash.data('mercado'), c = dash.data('carteira');
+    box.replaceChildren();
+    if (m.status === 'loading' && c.status === 'loading') { box.textContent = '—'; return; }
+    const card = (nome, valor, chg, markV, markC) => {
+      const b = el('div', 'rc-box'); b.append(el('small', null, nome));
+      const v = markV(el('div', 'rc-v')); v.textContent = valor; b.append(v);
+      const k = markC(el('div', 'rc-chg'));
+      k.textContent = typeof chg === 'number' ? rc.pctS(chg, 2) : '—'; const t = rc.tone(chg); if (t) k.classList.add(t);
+      b.append(k); box.append(b);
+    };
+    if (m.status === 'ok') {
+      for (const n of ['Ibovespa', 'IFIX', 'Dólar']) {
+        const r = m.data.find((x) => x['Indicador'] === n);
+        if (!r) continue;
+        card(n, fmtMerc(n, r['Valor']), r['Variação hoje'], (e) => rc.mark(e, 'mercado', 'Valor', 'Indicador', n), (e) => rc.mark(e, 'mercado', 'Variação hoje', 'Indicador', n));
+      }
+    } else box.append(el('p', 'rc-note', 'Os índices não carregaram.'));
+    if (c.status === 'ok') {
+      const b = c.data.find((x) => x['Ativo'] === 'BTC');
+      if (b) card('Bitcoin', brl0(b['Cotação']), b['Variação hoje'], (e) => rc.mark(e, 'carteira', 'Cotação', 'Ativo', 'BTC'), (e) => rc.mark(e, 'carteira', 'Variação hoje', 'Ativo', 'BTC'));
+    }
+  });
+
+  // oportunidades: na carteira ou fora dela (garimpo)
+  rc.onde = 'carteira';
+  document.querySelectorAll('.rc-onde').forEach((b) => b.addEventListener('click', () => {
+    rc.onde = b.dataset.onde;
+    document.querySelectorAll('.rc-onde').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('#op-carteira').forEach((x) => { x.hidden = rc.onde !== 'carteira'; });
+    document.querySelectorAll('#op-fora').forEach((x) => { x.hidden = rc.onde !== 'fora'; });
+  }));
+  const colG = () => 'Candidata (' + rc.modo.toLowerCase() + ')';
+  const raiz = (t) => String(t || '').slice(0, 4);
+  const corItem4 = (t) => t === 'Ok' ? 'verde' : /^Problema/.test(String(t || '')) ? 'vermelho' : 'sem dado';
+  dash.draw('garimpo-cards', (box) => {
+    const g = dash.data('garimpo'), c = dash.data('carteira');
+    box.replaceChildren();
+    if (g.status !== 'ok') { box.append(el('p', 'rc-note', g.status === 'loading' ? '—' : 'O garimpo não carregou.')); return; }
+    const meus = new Set((c.status === 'ok' ? c.data : []).map((r) => raiz(r['Ativo'])));
+    const col = colG();
+    const rows = g.data.filter((r) => (r[col] === 'Candidata' || r[col] === 'Oportunidade') && !meus.has(raiz(r['Ação'])))
+      .sort((a, b) => (a[col] === b[col] ? 0 : a[col] === 'Oportunidade' ? -1 : 1) || ((b['Margem'] ?? -9) - (a['Margem'] ?? -9)));
+    if (!rows.length) { box.append(el('p', 'rc-note', 'Nenhuma empresa fora da carteira passa no checklist com desconto hoje.')); return; }
+    for (const r of rows) {
+      const t = r['Ação'];
+      const card = el('div', 'rc-op'); card.style.cursor = 'default';
+      const top = el('div', 'rc-op-top');
+      const tk = el('div');
+      tk.append(el('div', 'rc-op-tk', t), el('div', 'rc-op-tp', (r['Empresa'] || '') + ' · ' + (r['Setor'] || '')));
+      const bd = rc.mark(el('span'), 'garimpo', col, 'Ação', t); bd.className = r[col] === 'Oportunidade' ? 'rc-badge rc-b-op' : 'rc-badge rc-b-ress'; bd.textContent = r[col];
+      top.append(tk, bd);
+      const dots = el('div', 'rc-dots');
+      ['Item 1 Negócio', 'Item 2 Balanço', 'Item 3 Dividendos'].forEach((k) => dots.append(rc.dot(r[k])));
+      dots.append(rc.dot(corItem4(r['Item 4 Notícias'])));
+      const p = el('p');
+      if (rc.modo === 'Renda') {
+        p.append(document.createTextNode('Margem de '));
+        const m = rc.mark(el('b'), 'garimpo', 'Margem', 'Ação', t); m.textContent = rc.pct(r['Margem'], 0); p.append(m);
+        p.append(document.createTextNode(' no preço teto ('));
+        const te = rc.mark(el('span'), 'garimpo', 'Preço teto', 'Ação', t); te.textContent = rc.brl(r['Preço teto']); p.append(te);
+        p.append(document.createTextNode(' contra '));
+        const co = rc.mark(el('span'), 'garimpo', 'Cotação', 'Ação', t); co.textContent = rc.brl(r['Cotação']); p.append(co);
+        p.append(document.createTextNode(' hoje).'));
+      } else {
+        p.append(document.createTextNode('P/L '));
+        const a = rc.mark(el('b'), 'garimpo', 'P/L contra a média', 'Ação', t); a.textContent = rc.pctS(r['P/L contra a média'], 0); p.append(a);
+        p.append(document.createTextNode(' e P/VP '));
+        const b2 = rc.mark(el('b'), 'garimpo', 'P/VP contra a média', 'Ação', t); b2.textContent = rc.pctS(r['P/VP contra a média'], 0); p.append(b2);
+        p.append(document.createTextNode(' contra a média de 5 anos; ROE de '));
+        const ro = rc.mark(el('span'), 'garimpo', 'ROE 12m', 'Ação', t); ro.textContent = rc.pct(r['ROE 12m'], 0); p.append(ro);
+        p.append(document.createTextNode('.'));
+      }
+      const n4 = el('p');
+      const i4 = String(r['Item 4 Notícias'] || '');
+      const nota = String(r['Nota das notícias'] || '');
+      n4.textContent = i4 === 'Ok' ? 'Notícias conferidas: ' + (nota || 'sem problema concreto.') : i4 && i4 !== 'Não verificado' ? i4 + (nota ? '. ' + nota : '') : 'Notícias ainda não conferidas.';
+      n4.style.fontSize = '12px'; if (i4 !== 'Ok') n4.style.color = 'var(--amb)';
+      card.append(top, dots, p, n4);
+      box.append(card);
+    }
+  });
+  dash.draw('garimpo-resumo', (p) => {
+    const g = dash.data('garimpo');
+    if (g.status !== 'ok') { p.textContent = '—'; return; }
+    const col = colG();
+    const n = (v) => g.data.filter((r) => r[col] === v).length;
+    p.textContent = g.data.length + ' empresas analisadas · ' + n('Conferir dados') + ' aguardando revisão de dados · ' + n('Não') + ' não passam no checklist ou estão sem desconto.';
+  });
+})();
+</script>
