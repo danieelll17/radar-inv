@@ -23,6 +23,9 @@ import gerar  # noqa: E402
 import gerar_bancos as gb  # noqa: E402
 
 DY_DESEJADO = 0.06
+# balanço com mais de ~7 meses de atraso (dois trimestres sem publicar) vira dado suspeito
+_h = datetime.now()
+LIMITE_BALANCO = f"{_h.year - (1 if _h.month <= 7 else 0)}-{((_h.month - 7 - 1) % 12) + 1:02d}-01"
 CNPJ_MANUAL = {
     "BPAC11": "30.306.294/0001-45", "CMIN3": "08.902.291/0001-15", "CSNA3": "33.042.730/0001-04",
     "SAUD3": "58.119.199/0001-51", "SRNA3": "42.500.384/0001-51",
@@ -31,6 +34,9 @@ FORA = {"LIGT3"}
 NOTA_MANUAL = {
     "SAUD3": "fusão com a Bradesco Saúde em 2026 distorce as médias de 5 anos",
     "AXIA3": "ex-Eletrobras: médias de 5 anos de antes da privatização",
+    # Notas datadas: a rotina trimestral revisa cada uma e apaga quando deixar de valer.
+    "VULC3": "emissão de ações em 2026 e dividendos extraordinários no fim de 2025: conta por ação e payout distorcidos (nota de 28/12/2026)",
+    "EGIE3": "emissão de 274 milhões de ações para incorporar Jirau em 2026: conta por ação distorcida (nota de 28/12/2026)",
 }  # holding em recuperação judicial
 UNIT = {"ENGI11": 5, "TAEE11": 3, "ALUP11": 3, "BPAC11": 3, "SAPR11": 5, "KLBN11": 5, "SANB11": 2}
 TIPO_BANCO = {"Bancos", "Seguros"}
@@ -236,7 +242,7 @@ def avaliar(at, r):
         suspeito.append(f"preço teto {teto/p:.1f} vezes a cotação: conferir lucro, ações e dividendos")
     if py and py > 1.0:
         suspeito.append(f"payout mediano de {100*py:.0f}%: dividendos extraordinários?")
-    if r["referencia"] < "2026-06-30":
+    if r["referencia"] < LIMITE_BALANCO:
         suspeito.append(f"último balanço na CVM é de {r['referencia']}")
     if not r["pl_medio_5a"] and not r["pvp_medio_5a"]:
         suspeito.append("sem histórico de preço")
@@ -280,7 +286,7 @@ def main():
             print(at["ticker"], r["referencia"], "teto", r["preco_teto"] and round(r["preco_teto"], 2), "preço", round(r["preco_yahoo"], 2),
                   r["item1"], r["item2"], r["item3"], r["suspeito"])
         except Exception as e:  # uma empresa com problema não derruba as outras
-            erros.append({"ticker": at["ticker"], "erro": f"{type(e).__name__}: {e}"})
+            erros.append({"ticker": at["ticker"], "nome": at["nome"], "setor": at["setor"], "erro": f"{type(e).__name__}: {e}"})
             print(at["ticker"], "ERRO", e)
     out = CART / "saida" / "garimpo.json"
     out.parent.mkdir(exist_ok=True)
