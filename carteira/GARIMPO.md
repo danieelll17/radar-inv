@@ -36,3 +36,19 @@ python carteira/garimpo/planilha_garimpo.py   # -> carteira/saida/garimpo_planil
    (fraude, recuperação judicial, corte de dividendo anunciado, prejuízo recorrente) vai em "Problema".
    Lucro inflado por efeito pontual ou mudança no número de ações vai em X (dado suspeito), com o motivo.
 5. A lista de empresas (`liquidas.json`) é fixa; refazer só se o Daniel pedir (lista.py + liquidez na planilha).
+
+## Pendências (combinadas com o Daniel em 28/12/2026, fazer mais pra frente)
+
+Em 28/12/2026, 29 das 67 empresas estavam travadas em "Conferir dados". Plano em duas partes:
+
+1. Ajustes no cálculo (barato, só código), 11 empresas:
+   - "prejuízo no último trimestre" (MYPK3, CMIN3, CSNA3, BRAV3, BRKM5, UNIP6, IRBR3) deixa de ser dado suspeito
+     e vira "Não" automático até voltar a dar lucro;
+   - usar a quantidade de ações atual quando houve emissão (VULC3, EGIE3) e apagar as notas manuais;
+   - ler o balanço da Camil (CAML3, ano fiscal até fevereiro) e do ABC Brasil (ABCB4).
+2. Leitura dos balanços (mais pesado, empresa por empresa), 19 empresas:
+   - lucro 12m mais que o dobro da média de 5 anos: BMGB4, PINE4, EMBJ3, MOTV3, AXIA3, CBAV3, OPCT3, UGPA3, VBBR3, SAUD3
+     → ver se é efeito pontual e refazer o preço teto com o lucro recorrente;
+   - payout, preço teto, DY ou P/L fora do normal: AURE3, GOAU4, WIZC3, BRAP4, CSMG3, POMO4, ORVR3 (PETR4 e VALE3 já estão
+     na carteira) → tirar dividendo extraordinário ou prejuízo pontual.
+PASS3 (sem histórico de preço) fica de fora.
