@@ -27,7 +27,11 @@ CNPJ_MANUAL = {
     "BPAC11": "30.306.294/0001-45", "CMIN3": "08.902.291/0001-15", "CSNA3": "33.042.730/0001-04",
     "SAUD3": "58.119.199/0001-51", "SRNA3": "42.500.384/0001-51",
 }
-FORA = {"LIGT3"}  # holding em recuperação judicial
+FORA = {"LIGT3"}
+NOTA_MANUAL = {
+    "SAUD3": "fusão com a Bradesco Saúde em 2026 distorce as médias de 5 anos",
+    "AXIA3": "ex-Eletrobras: médias de 5 anos de antes da privatização",
+}  # holding em recuperação judicial
 UNIT = {"ENGI11": 5, "TAEE11": 3, "ALUP11": 3, "BPAC11": 3, "SAPR11": 5, "KLBN11": 5, "SANB11": 2}
 TIPO_BANCO = {"Bancos", "Seguros"}
 SETOR_ALAVANCADO = ("Energia", "Saneamento", "Concessões")
@@ -236,6 +240,10 @@ def avaliar(at, r):
         suspeito.append(f"último balanço na CVM é de {r['referencia']}")
     if not r["pl_medio_5a"] and not r["pvp_medio_5a"]:
         suspeito.append("sem histórico de preço")
+    if vs is not None and vs > 1.0:
+        suspeito.append(f"lucro 12m {vs*100:.0f}% acima da média de 5 anos: pode ter efeito não recorrente")
+    if at["ticker"] in NOTA_MANUAL:
+        suspeito.append(NOTA_MANUAL[at["ticker"]])
     if r["ult_tri"] is not None and r["ult_tri"] < 0:
         suspeito.append("prejuízo no último trimestre")  # não é erro de dado, mas vai para revisão
     return {"lucro_vs_media_5a": vs, "anos_prejuizo": prej, "item1": item1, "item2": item2, "item3": item3,
