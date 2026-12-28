@@ -1,0 +1,398 @@
+[
+ [
+  "CAML3",
+  "Camil Alimentos S/A",
+  "Alimentos",
+  9089434.0
+ ],
+ [
+  "MDIA3",
+  "M Dias Branco Sa Ind E Com De Alimentos",
+  "Alimentos",
+  17702749.0
+ ],
+ [
+  "ABCB4",
+  "Banco Abc Brasil S/A",
+  "Bancos",
+  14231780.0
+ ],
+ [
+  "BBAS3",
+  "Banco Do Brasil S.A.",
+  "Bancos",
+  772954826.0
+ ],
+ [
+  "BBDC4",
+  "Banco Bradesco S.A.",
+  "Bancos",
+  858955288.0
+ ],
+ [
+  "BMGB4",
+  "Banco Bmg S/A",
+  "Bancos",
+  10183914.0
+ ],
+ [
+  "BPAC11",
+  "Btg Pactual",
+  "Bancos",
+  763895106.0
+ ],
+ [
+  "BRSR6",
+  "Banrisul S/A",
+  "Bancos",
+  38547944.0
+ ],
+ [
+  "ITSA4",
+  "Itaúsa",
+  "Bancos",
+  309257049.0
+ ],
+ [
+  "ITUB4",
+  "Itaú Unibanco",
+  "Bancos",
+  1051107875.0
+ ],
+ [
+  "PINE4",
+  "Banco Pine S/A",
+  "Bancos",
+  11576963.0
+ ],
+ [
+  "SANB11",
+  "Banco Santander (Brasil) S.A.",
+  "Bancos",
+  89388472.0
+ ],
+ [
+  "EMBJ3",
+  "Embraer",
+  "Bens industriais",
+  653909824.0
+ ],
+ [
+  "FRAS3",
+  "Frasle Mobility S.A.",
+  "Bens industriais",
+  7504262.0
+ ],
+ [
+  "LEVE3",
+  "Mahle Metal Leve",
+  "Bens industriais",
+  24917831.0
+ ],
+ [
+  "MYPK3",
+  "Iochpe-Maxion",
+  "Bens industriais",
+  13918336.0
+ ],
+ [
+  "POMO4",
+  "Marcopolo",
+  "Bens industriais",
+  70474024.0
+ ],
+ [
+  "RAPT4",
+  "Randon S.A. Implementos E Participações",
+  "Bens industriais",
+  12205534.0
+ ],
+ [
+  "WEGE3",
+  "Weg Sa",
+  "Bens industriais",
+  412359978.0
+ ],
+ [
+  "VULC3",
+  "Vulcabras S/A.",
+  "Calçados (só VULC3)",
+  17805549.0
+ ],
+ [
+  "ECOR3",
+  "Ecorodovias Infraestrutura E Logística S",
+  "Concessões (rodovias e aeroportos)",
+  71712412.0
+ ],
+ [
+  "MOTV3",
+  "Motiva Infraestrutura De Mobilidade S.A.",
+  "Concessões (rodovias e aeroportos)",
+  275676077.0
+ ],
+ [
+  "ALUP11",
+  "Alupar Investimento S/A",
+  "Energia",
+  48748571.0
+ ],
+ [
+  "AURE3",
+  "Auren Energia S.A",
+  "Energia",
+  40358900.0
+ ],
+ [
+  "AXIA3",
+  "Axia Energia S.A.",
+  "Energia",
+  691675077.0
+ ],
+ [
+  "CMIG4",
+  "Cemig",
+  "Energia",
+  182668468.0
+ ],
+ [
+  "CPFE3",
+  "Cpfl Energia S.A.",
+  "Energia",
+  75766337.0
+ ],
+ [
+  "CPLE3",
+  "Copel",
+  "Energia",
+  314648798.0
+ ],
+ [
+  "EGIE3",
+  "Tractebel Energia",
+  "Energia",
+  83237329.0
+ ],
+ [
+  "ENEV3",
+  "Eneva Sa",
+  "Energia",
+  274035144.0
+ ],
+ [
+  "ENGI11",
+  "Energisa",
+  "Energia",
+  224149849.0
+ ],
+ [
+  "EQTL3",
+  "Equatorial S.A.",
+  "Energia",
+  456193398.0
+ ],
+ [
+  "ISAE4",
+  "Cteep",
+  "Energia",
+  219298266.0
+ ],
+ [
+  "LIGT3",
+  "Light",
+  "Energia",
+  10234255.0
+ ],
+ [
+  "TAEE11",
+  "Transmissora Aliança De Energia Elétrica",
+  "Energia",
+  78562711.0
+ ],
+ [
+  "BRAP4",
+  "Bradespar S/A",
+  "Mineração e siderurgia",
+  56945358.0
+ ],
+ [
+  "CBAV3",
+  "Companhia Brasileira De Aluminio",
+  "Mineração e siderurgia",
+  34403229.0
+ ],
+ [
+  "CMIN3",
+  "Csn Mineração",
+  "Mineração e siderurgia",
+  27758574.0
+ ],
+ [
+  "CSNA3",
+  "Csn",
+  "Mineração e siderurgia",
+  77079473.0
+ ],
+ [
+  "GGBR4",
+  "Gerdau S.A.",
+  "Mineração e siderurgia",
+  241550510.0
+ ],
+ [
+  "GOAU4",
+  "Metalúrgica Gerdau",
+  "Mineração e siderurgia",
+  114823745.0
+ ],
+ [
+  "KEPL3",
+  "Kepler Weber Sa",
+  "Mineração e siderurgia",
+  14004896.0
+ ],
+ [
+  "TUPY3",
+  "Tupy",
+  "Mineração e siderurgia",
+  25610153.0
+ ],
+ [
+  "USIM5",
+  "Usiminas",
+  "Mineração e siderurgia",
+  57338229.0
+ ],
+ [
+  "VALE3",
+  "Vale",
+  "Mineração e siderurgia",
+  1167996156.0
+ ],
+ [
+  "KLBN11",
+  "Klabin",
+  "Papel e celulose",
+  92664350.0
+ ],
+ [
+  "SUZB3",
+  "Suzano Papel E Celulose Sa",
+  "Papel e celulose",
+  326334758.0
+ ],
+ [
+  "BRAV3",
+  "Brava Energia S.A.",
+  "Petróleo",
+  47519049.0
+ ],
+ [
+  "OPCT3",
+  "Oceanpact Serviços Marítimos S.A.",
+  "Petróleo",
+  10400029.0
+ ],
+ [
+  "PETR4",
+  "Petrobras",
+  "Petróleo",
+  2181013643.0
+ ],
+ [
+  "PRIO3",
+  "Petro Rio S.A.",
+  "Petróleo",
+  435699640.0
+ ],
+ [
+  "RECV3",
+  "Petrorecôncavo S.A.",
+  "Petróleo",
+  17931126.0
+ ],
+ [
+  "UGPA3",
+  "Ultrapar Participações Sa",
+  "Petróleo",
+  312885837.0
+ ],
+ [
+  "VBBR3",
+  "Vibra Energia S/A",
+  "Petróleo",
+  385317421.0
+ ],
+ [
+  "BRKM5",
+  "Braskem",
+  "Química",
+  11655540.0
+ ],
+ [
+  "UNIP6",
+  "Unipar Carbocloro S.A.",
+  "Química",
+  12316634.0
+ ],
+ [
+  "CSMG3",
+  "Copasa Mg",
+  "Saneamento",
+  301290114.0
+ ],
+ [
+  "ORVR3",
+  "Orizon Valorização De Resíduos S.A.",
+  "Saneamento",
+  53477669.0
+ ],
+ [
+  "PASS3",
+  "Compass Gás E Energia S.A.",
+  "Saneamento",
+  58257814.0
+ ],
+ [
+  "SAPR11",
+  "Sanepar",
+  "Saneamento",
+  57802725.0
+ ],
+ [
+  "SBSP3",
+  "Sabesp",
+  "Saneamento",
+  529539440.0
+ ],
+ [
+  "BBSE3",
+  "Bb Seguridade Participações S.A.",
+  "Seguros",
+  225247099.0
+ ],
+ [
+  "CXSE3",
+  "Caixa Seguridade Participações S.A.",
+  "Seguros",
+  123008309.0
+ ],
+ [
+  "IRBR3",
+  "Irb - Brasil Resseguros S.A.",
+  "Seguros",
+  42093787.0
+ ],
+ [
+  "PSSA3",
+  "Porto Seguro Sa",
+  "Seguros",
+  119908911.0
+ ],
+ [
+  "WIZC3",
+  "Wiz Co Participações E Corretagem De Seg",
+  "Seguros",
+  7095042.0
+ ]
+]

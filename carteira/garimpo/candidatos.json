@@ -1,0 +1,1805 @@
+[
+ {
+  "ticker": "CAML3",
+  "empresa": "CAMIL ALIMENTOS S/A",
+  "cnpj": "64.904.295/0001-03",
+  "cd_cvm": "24228",
+  "setor_cvm": "Alimentos",
+  "setor": "Alimentos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "JOPA3",
+  "empresa": "JOSAPAR S/A",
+  "cnpj": "87.456.562/0001-22",
+  "cd_cvm": "13285",
+  "setor_cvm": "Emp. Adm. Part. - Alimentos",
+  "setor": "Alimentos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "JOPA4",
+  "empresa": "JOSAPAR S/A",
+  "cnpj": "87.456.562/0001-22",
+  "cd_cvm": "13285",
+  "setor_cvm": "Emp. Adm. Part. - Alimentos",
+  "setor": "Alimentos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MDIA3",
+  "empresa": "M DIAS BRANCO SA IND E COM DE ALIMENTOS",
+  "cnpj": "07.206.816/0001-15",
+  "cd_cvm": "20338",
+  "setor_cvm": "Alimentos",
+  "setor": "Alimentos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ODER3",
+  "empresa": "CONSERVAS ODERICH SA",
+  "cnpj": "97.191.902/0001-94",
+  "cd_cvm": "4693",
+  "setor_cvm": "Alimentos",
+  "setor": "Alimentos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ODER4",
+  "empresa": "CONSERVAS ODERICH SA",
+  "cnpj": "97.191.902/0001-94",
+  "cd_cvm": "4693",
+  "setor_cvm": "Alimentos",
+  "setor": "Alimentos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ABCB4",
+  "empresa": "BANCO ABC BRASIL S/A",
+  "cnpj": "28.195.667/0001-06",
+  "cd_cvm": "20958",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BAZA3",
+  "empresa": "BANCO DA AMAZONIA S.A.",
+  "cnpj": "04.902.979/0001-44",
+  "cd_cvm": "922",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BBAS3",
+  "empresa": "BANCO DO BRASIL S.A.",
+  "cnpj": "00.000.000/0001-91",
+  "cd_cvm": "1023",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BBDC3",
+  "empresa": "BANCO BRADESCO S.A.",
+  "cnpj": "60.746.948/0001-12",
+  "cd_cvm": "906",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BBDC4",
+  "empresa": "BANCO BRADESCO S.A.",
+  "cnpj": "60.746.948/0001-12",
+  "cd_cvm": "906",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BEES3",
+  "empresa": "BANESTES S/A",
+  "cnpj": "28.127.603/0001-78",
+  "cd_cvm": "1155",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BEES4",
+  "empresa": "BANESTES S/A",
+  "cnpj": "28.127.603/0001-78",
+  "cd_cvm": "1155",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BGIP3",
+  "empresa": "BANESE",
+  "cnpj": "13.009.717/0001-46",
+  "cd_cvm": "1120",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BGIP4",
+  "empresa": "BANESE",
+  "cnpj": "13.009.717/0001-46",
+  "cd_cvm": "1120",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BMEB3",
+  "empresa": "BANCO MERCANTIL DO BRASIL S/A",
+  "cnpj": "17.184.037/0001-10",
+  "cd_cvm": "1325",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BMEB4",
+  "empresa": "BANCO MERCANTIL DO BRASIL S/A",
+  "cnpj": "17.184.037/0001-10",
+  "cd_cvm": "1325",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BMGB4",
+  "empresa": "BANCO BMG S/A",
+  "cnpj": "61.186.680/0001-74",
+  "cd_cvm": "24600",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BMIN3",
+  "empresa": "BANCO MERCANTIL DE INVESTIMENTOS SA",
+  "cnpj": "34.169.557/0001-72",
+  "cd_cvm": "1309",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BMIN4",
+  "empresa": "BANCO MERCANTIL DE INVESTIMENTOS SA",
+  "cnpj": "34.169.557/0001-72",
+  "cd_cvm": "1309",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BNBR3",
+  "empresa": "BANCO DO NORDESTE",
+  "cnpj": "07.237.373/0001-20",
+  "cd_cvm": "1228",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BPAC11",
+  "empresa": "BTG Pactual",
+  "setor": "Bancos",
+  "manual": true
+ },
+ {
+  "ticker": "BPAR3",
+  "empresa": "BANPARÁ S.A.",
+  "cnpj": "04.913.711/0001-08",
+  "cd_cvm": "1171",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BRSR3",
+  "empresa": "BANRISUL S/A",
+  "cnpj": "92.702.067/0001-96",
+  "cd_cvm": "1210",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BRSR5",
+  "empresa": "BANRISUL S/A",
+  "cnpj": "92.702.067/0001-96",
+  "cd_cvm": "1210",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BRSR6",
+  "empresa": "BANRISUL S/A",
+  "cnpj": "92.702.067/0001-96",
+  "cd_cvm": "1210",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "FIGE3",
+  "empresa": "INVESTIMENTOS BEMGE",
+  "cnpj": "01.548.981/0001-79",
+  "cd_cvm": "6041",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "FIGE4",
+  "empresa": "INVESTIMENTOS BEMGE",
+  "cnpj": "01.548.981/0001-79",
+  "cd_cvm": "6041",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ITSA3",
+  "empresa": "ITAÚSA",
+  "cnpj": "61.532.644/0001-15",
+  "cd_cvm": "7617",
+  "setor_cvm": "Emp. Adm. Part. - Intermediação Financeira",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ITSA4",
+  "empresa": "ITAÚSA",
+  "cnpj": "61.532.644/0001-15",
+  "cd_cvm": "7617",
+  "setor_cvm": "Emp. Adm. Part. - Intermediação Financeira",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ITUB3",
+  "empresa": "ITAÚ UNIBANCO",
+  "cnpj": "60.872.504/0001-23",
+  "cd_cvm": "19348",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ITUB4",
+  "empresa": "ITAÚ UNIBANCO",
+  "cnpj": "60.872.504/0001-23",
+  "cd_cvm": "19348",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "PINE3",
+  "empresa": "BANCO PINE S/A",
+  "cnpj": "62.144.175/0001-20",
+  "cd_cvm": "20567",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "PINE4",
+  "empresa": "BANCO PINE S/A",
+  "cnpj": "62.144.175/0001-20",
+  "cd_cvm": "20567",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RPAD3",
+  "empresa": "ALFA HOLDINGS",
+  "cnpj": "17.167.396/0001-69",
+  "cd_cvm": "9954",
+  "setor_cvm": "Emp. Adm. Part. - Intermediação Financeira",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RPAD5",
+  "empresa": "ALFA HOLDINGS",
+  "cnpj": "17.167.396/0001-69",
+  "cd_cvm": "9954",
+  "setor_cvm": "Emp. Adm. Part. - Intermediação Financeira",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RPAD6",
+  "empresa": "ALFA HOLDINGS",
+  "cnpj": "17.167.396/0001-69",
+  "cd_cvm": "9954",
+  "setor_cvm": "Emp. Adm. Part. - Intermediação Financeira",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SANB11",
+  "empresa": "BANCO SANTANDER (BRASIL) S.A.",
+  "cnpj": "90.400.888/0001-42",
+  "cd_cvm": "20532",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SANB3",
+  "empresa": "BANCO SANTANDER (BRASIL) S.A.",
+  "cnpj": "90.400.888/0001-42",
+  "cd_cvm": "20532",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SANB4",
+  "empresa": "BANCO SANTANDER (BRASIL) S.A.",
+  "cnpj": "90.400.888/0001-42",
+  "cd_cvm": "20532",
+  "setor_cvm": "Bancos",
+  "setor": "Bancos",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "AERI3",
+  "empresa": "AERIS IND. E COM. DE EQUIP. PARA GER. DE ENG. S.A.",
+  "cnpj": "12.528.708/0001-07",
+  "cd_cvm": "25283",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "EMBJ3",
+  "empresa": "EMBRAER",
+  "cnpj": "07.689.002/0001-89",
+  "cd_cvm": "20087",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "FRAS3",
+  "empresa": "FRASLE MOBILITY S.A.",
+  "cnpj": "88.610.126/0001-29",
+  "cd_cvm": "6211",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "FRIO3",
+  "empresa": "METALFRIO SOLUTIONS S/A",
+  "cnpj": "04.821.041/0001-08",
+  "cd_cvm": "20613",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "LEVE3",
+  "empresa": "MAHLE METAL LEVE",
+  "cnpj": "60.476.884/0001-87",
+  "cd_cvm": "8575",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "LUPA3",
+  "empresa": "LUPATECH",
+  "cnpj": "89.463.822/0001-12",
+  "cd_cvm": "20060",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MMAQ3",
+  "empresa": "MINASMÁQUINAS S/A",
+  "cnpj": "17.161.241/0001-15",
+  "cd_cvm": "8818",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MMAQ4",
+  "empresa": "MINASMÁQUINAS S/A",
+  "cnpj": "17.161.241/0001-15",
+  "cd_cvm": "8818",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MYPK3",
+  "empresa": "IOCHPE-MAXION",
+  "cnpj": "61.156.113/0001-75",
+  "cd_cvm": "11932",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "POMO3",
+  "empresa": "MARCOPOLO",
+  "cnpj": "88.611.835/0001-29",
+  "cd_cvm": "8451",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "POMO4",
+  "empresa": "MARCOPOLO",
+  "cnpj": "88.611.835/0001-29",
+  "cd_cvm": "8451",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "PTCA3",
+  "empresa": "PRÁTICA KLIMAQUIP INDÚSTRIA E COMÉRCIO S.A.",
+  "cnpj": "08.574.411/0001-00",
+  "cd_cvm": "24546",
+  "setor_cvm": "Emp. Adm. Part. - Máqs., Equip., Veíc. e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RAPT3",
+  "empresa": "RANDON S.A. IMPLEMENTOS E PARTICIPAÇÕES",
+  "cnpj": "89.086.144/0001-16",
+  "cd_cvm": "14109",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RAPT4",
+  "empresa": "RANDON S.A. IMPLEMENTOS E PARTICIPAÇÕES",
+  "cnpj": "89.086.144/0001-16",
+  "cd_cvm": "14109",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RCSL3",
+  "empresa": "RECRUSUL",
+  "cnpj": "91.333.666/0001-17",
+  "cd_cvm": "12572",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RCSL4",
+  "empresa": "RECRUSUL",
+  "cnpj": "91.333.666/0001-17",
+  "cd_cvm": "12572",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ROMI3",
+  "empresa": "ROMI S.A.",
+  "cnpj": "56.720.428/0001-63",
+  "cd_cvm": "7510",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RSUL3",
+  "empresa": "METALURGICA RIOSULENSE S/A",
+  "cnpj": "85.778.074/0001-06",
+  "cd_cvm": "13439",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RSUL4",
+  "empresa": "METALURGICA RIOSULENSE S/A",
+  "cnpj": "85.778.074/0001-06",
+  "cd_cvm": "13439",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "TASA3",
+  "empresa": "TAURUS ARMAS S.A.",
+  "cnpj": "92.781.335/0001-02",
+  "cd_cvm": "6173",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "TASA4",
+  "empresa": "TAURUS ARMAS S.A.",
+  "cnpj": "92.781.335/0001-02",
+  "cd_cvm": "6173",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "WEGE3",
+  "empresa": "WEG SA",
+  "cnpj": "84.429.695/0001-11",
+  "cd_cvm": "5410",
+  "setor_cvm": "Emp. Adm. Part. - Máqs., Equip., Veíc. e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "WHRL3",
+  "empresa": "WHIRLPOOL S.A",
+  "cnpj": "59.105.999/0001-86",
+  "cd_cvm": "14346",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "WHRL4",
+  "empresa": "WHIRLPOOL S.A",
+  "cnpj": "59.105.999/0001-86",
+  "cd_cvm": "14346",
+  "setor_cvm": "Máquinas, Equipamentos, Veículos e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "WLMM3",
+  "empresa": "WLM",
+  "cnpj": "33.228.024/0001-51",
+  "cd_cvm": "11070",
+  "setor_cvm": "Emp. Adm. Part. - Máqs., Equip., Veíc. e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "WLMM4",
+  "empresa": "WLM",
+  "cnpj": "33.228.024/0001-51",
+  "cd_cvm": "11070",
+  "setor_cvm": "Emp. Adm. Part. - Máqs., Equip., Veíc. e Peças",
+  "setor": "Bens industriais",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "VULC3",
+  "empresa": "VULCABRAS S/A.",
+  "cnpj": "50.926.955/0001-42",
+  "cd_cvm": "11762",
+  "setor_cvm": "Têxtil e Vestuário",
+  "setor": "Calçados (só VULC3)",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CRTE3",
+  "empresa": "CRT SA",
+  "cnpj": "00.938.574/0001-05",
+  "cd_cvm": "19208",
+  "setor_cvm": "Serviços Transporte e Logística",
+  "setor": "Concessões (rodovias e aeroportos)",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ECOR3",
+  "empresa": "ECORODOVIAS INFRAESTRUTURA E LOGÍSTICA S.A.",
+  "cnpj": "04.149.454/0001-80",
+  "cd_cvm": "19453",
+  "setor_cvm": "Serviços Transporte e Logística",
+  "setor": "Concessões (rodovias e aeroportos)",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MOTV3",
+  "empresa": "MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.",
+  "cnpj": "02.846.056/0001-97",
+  "cd_cvm": "18821",
+  "setor_cvm": "Emp. Adm. Part. - Serviços Transporte e Logística",
+  "setor": "Concessões (rodovias e aeroportos)",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "TPIS3",
+  "empresa": "TPI",
+  "cnpj": "03.014.553/0001-91",
+  "cd_cvm": "19330",
+  "setor_cvm": "Emp. Adm. Part. - Serviços Transporte e Logística",
+  "setor": "Concessões (rodovias e aeroportos)",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "AESO3",
+  "empresa": "AUREN OPERAÇÕES S.A.",
+  "cnpj": "00.194.724/0001-13",
+  "cd_cvm": "26174",
+  "setor_cvm": "Emp. Adm. Part. - Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "AFLT3",
+  "empresa": "AFLUENTE TRANSMISSÃO DE ENERGIA ELETRICA S/A",
+  "cnpj": "10.338.320/0001-00",
+  "cd_cvm": "22179",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ALUP11",
+  "empresa": "ALUPAR INVESTIMENTO S/A",
+  "cnpj": "08.364.948/0001-38",
+  "cd_cvm": "21490",
+  "setor_cvm": "Emp. Adm. Part. - Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "AURE3",
+  "empresa": "AUREN ENERGIA S.A",
+  "cnpj": "28.594.234/0001-23",
+  "cd_cvm": "26620",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "AXIA3",
+  "empresa": "AXIA ENERGIA S.A.",
+  "cnpj": "00.001.180/0001-26",
+  "cd_cvm": "2437",
+  "setor_cvm": "Emp. Adm. Part. - Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "AXIA7",
+  "empresa": "AXIA ENERGIA S.A.",
+  "cnpj": "00.001.180/0001-26",
+  "cd_cvm": "2437",
+  "setor_cvm": "Emp. Adm. Part. - Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CBEE3",
+  "empresa": "AMPLA",
+  "cnpj": "33.050.071/0001-58",
+  "cd_cvm": "3050",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CEBR3",
+  "empresa": "CEB - COMPANHIA ENERGÉTICA DE BRASÍLIA",
+  "cnpj": "00.070.698/0001-11",
+  "cd_cvm": "14451",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CEBR5",
+  "empresa": "CEB - COMPANHIA ENERGÉTICA DE BRASÍLIA",
+  "cnpj": "00.070.698/0001-11",
+  "cd_cvm": "14451",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CEBR6",
+  "empresa": "CEB - COMPANHIA ENERGÉTICA DE BRASÍLIA",
+  "cnpj": "00.070.698/0001-11",
+  "cd_cvm": "14451",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CEEB3",
+  "empresa": "COELBA",
+  "cnpj": "15.139.629/0001-94",
+  "cd_cvm": "14524",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CEEB5",
+  "empresa": "COELBA",
+  "cnpj": "15.139.629/0001-94",
+  "cd_cvm": "14524",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CEEB6",
+  "empresa": "COELBA",
+  "cnpj": "15.139.629/0001-94",
+  "cd_cvm": "14524",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CEED3",
+  "empresa": "CEEE-D",
+  "cnpj": "08.467.115/0001-00",
+  "cd_cvm": "20648",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CEED4",
+  "empresa": "CEEE-D",
+  "cnpj": "08.467.115/0001-00",
+  "cd_cvm": "20648",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CELP3",
+  "empresa": "EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.",
+  "cnpj": "04.895.728/0001-80",
+  "cd_cvm": "18309",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CELP5",
+  "empresa": "EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.",
+  "cnpj": "04.895.728/0001-80",
+  "cd_cvm": "18309",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CELP6",
+  "empresa": "EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.",
+  "cnpj": "04.895.728/0001-80",
+  "cd_cvm": "18309",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CELP7",
+  "empresa": "EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.",
+  "cnpj": "04.895.728/0001-80",
+  "cd_cvm": "18309",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CLSC3",
+  "empresa": "CELESC",
+  "cnpj": "83.878.892/0001-55",
+  "cd_cvm": "2461",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CLSC4",
+  "empresa": "CELESC",
+  "cnpj": "83.878.892/0001-55",
+  "cd_cvm": "2461",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CMIG3",
+  "empresa": "CEMIG",
+  "cnpj": "17.155.730/0001-64",
+  "cd_cvm": "2453",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CMIG4",
+  "empresa": "CEMIG",
+  "cnpj": "17.155.730/0001-64",
+  "cd_cvm": "2453",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "COCE3",
+  "empresa": "CIA ENERG CEARA - COELCE",
+  "cnpj": "07.047.251/0001-70",
+  "cd_cvm": "14869",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "COCE5",
+  "empresa": "CIA ENERG CEARA - COELCE",
+  "cnpj": "07.047.251/0001-70",
+  "cd_cvm": "14869",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "COCE6",
+  "empresa": "CIA ENERG CEARA - COELCE",
+  "cnpj": "07.047.251/0001-70",
+  "cd_cvm": "14869",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CPFE3",
+  "empresa": "CPFL ENERGIA S.A.",
+  "cnpj": "02.429.144/0001-93",
+  "cd_cvm": "18660",
+  "setor_cvm": "Emp. Adm. Part. - Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CPLE3",
+  "empresa": "COPEL",
+  "cnpj": "76.483.817/0001-20",
+  "cd_cvm": "14311",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "EGIE3",
+  "empresa": "TRACTEBEL ENERGIA",
+  "cnpj": "02.474.103/0001-19",
+  "cd_cvm": "17329",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "EKTR3",
+  "empresa": "ELEKTRO REDES S.A.",
+  "cnpj": "02.328.280/0001-97",
+  "cd_cvm": "17485",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "EKTR4",
+  "empresa": "ELEKTRO REDES S.A.",
+  "cnpj": "02.328.280/0001-97",
+  "cd_cvm": "17485",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ENEV3",
+  "empresa": "ENEVA SA",
+  "cnpj": "04.423.567/0001-21",
+  "cd_cvm": "21237",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ENGI11",
+  "empresa": "ENERGISA",
+  "cnpj": "00.864.214/0001-06",
+  "cd_cvm": "15253",
+  "setor_cvm": "Emp. Adm. Part. - Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ENGI3",
+  "empresa": "ENERGISA",
+  "cnpj": "00.864.214/0001-06",
+  "cd_cvm": "15253",
+  "setor_cvm": "Emp. Adm. Part. - Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ENGI4",
+  "empresa": "ENERGISA",
+  "cnpj": "00.864.214/0001-06",
+  "cd_cvm": "15253",
+  "setor_cvm": "Emp. Adm. Part. - Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ENMT3",
+  "empresa": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+  "cnpj": "03.467.321/0001-99",
+  "cd_cvm": "14605",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ENMT4",
+  "empresa": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+  "cnpj": "03.467.321/0001-99",
+  "cd_cvm": "14605",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "EQTL3",
+  "empresa": "EQUATORIAL S.A.",
+  "cnpj": "03.220.438/0001-73",
+  "cd_cvm": "20010",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "GEPA3",
+  "empresa": "DUKE ENERGY INT,GERAÇÃO PARANAPANEMA SA",
+  "cnpj": "02.998.301/0001-81",
+  "cd_cvm": "18368",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "GEPA4",
+  "empresa": "DUKE ENERGY INT,GERAÇÃO PARANAPANEMA SA",
+  "cnpj": "02.998.301/0001-81",
+  "cd_cvm": "18368",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ISAE3",
+  "empresa": "CTEEP",
+  "cnpj": "02.998.611/0001-04",
+  "cd_cvm": "18376",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ISAE4",
+  "empresa": "CTEEP",
+  "cnpj": "02.998.611/0001-04",
+  "cd_cvm": "18376",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "LIGT3",
+  "empresa": "Light",
+  "setor": "Energia",
+  "manual": true
+ },
+ {
+  "ticker": "NEOE3",
+  "empresa": "Neoenergia",
+  "setor": "Energia",
+  "manual": true
+ },
+ {
+  "ticker": "REDE3",
+  "empresa": "REDE ENERGIA PARTICIPAÇÕES S.A.",
+  "cnpj": "61.584.140/0001-49",
+  "cd_cvm": "3190",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RNEW3",
+  "empresa": "RENOVA ENERGIA S/A",
+  "cnpj": "08.534.605/0001-74",
+  "cd_cvm": "21636",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RNEW4",
+  "empresa": "RENOVA ENERGIA S/A",
+  "cnpj": "08.534.605/0001-74",
+  "cd_cvm": "21636",
+  "setor_cvm": "Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SRNA3",
+  "empresa": "Serena",
+  "setor": "Energia",
+  "manual": true
+ },
+ {
+  "ticker": "TAEE11",
+  "empresa": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+  "cnpj": "07.859.971/0001-30",
+  "cd_cvm": "20257",
+  "setor_cvm": "Emp. Adm. Part. - Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "TAEE3",
+  "empresa": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+  "cnpj": "07.859.971/0001-30",
+  "cd_cvm": "20257",
+  "setor_cvm": "Emp. Adm. Part. - Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "TAEE4",
+  "empresa": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+  "cnpj": "07.859.971/0001-30",
+  "cd_cvm": "20257",
+  "setor_cvm": "Emp. Adm. Part. - Energia Elétrica",
+  "setor": "Energia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BALM3",
+  "empresa": "BAUMER",
+  "cnpj": "61.374.161/0001-30",
+  "cd_cvm": "1562",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BALM4",
+  "empresa": "BAUMER",
+  "cnpj": "61.374.161/0001-30",
+  "cd_cvm": "1562",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BRAP3",
+  "empresa": "BRADESPAR S/A",
+  "cnpj": "03.847.461/0001-92",
+  "cd_cvm": "18724",
+  "setor_cvm": "Emp. Adm. Part. - Extração Mineral",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BRAP4",
+  "empresa": "BRADESPAR S/A",
+  "cnpj": "03.847.461/0001-92",
+  "cd_cvm": "18724",
+  "setor_cvm": "Emp. Adm. Part. - Extração Mineral",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CBAV3",
+  "empresa": "COMPANHIA BRASILEIRA DE ALUMINIO",
+  "cnpj": "61.409.892/0001-73",
+  "cd_cvm": "25984",
+  "setor_cvm": "Extração Mineral",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CMIN3",
+  "empresa": "CSN Mineração",
+  "setor": "Mineração e siderurgia",
+  "manual": true
+ },
+ {
+  "ticker": "CSNA3",
+  "empresa": "CSN",
+  "setor": "Mineração e siderurgia",
+  "manual": true
+ },
+ {
+  "ticker": "EALT3",
+  "empresa": "ELECTRO AÇO ALTONA S/A",
+  "cnpj": "82.643.537/0001-34",
+  "cd_cvm": "5380",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "EALT4",
+  "empresa": "ELECTRO AÇO ALTONA S/A",
+  "cnpj": "82.643.537/0001-34",
+  "cd_cvm": "5380",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "FESA3",
+  "empresa": "FERBASA",
+  "cnpj": "15.141.799/0001-03",
+  "cd_cvm": "3069",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "FESA4",
+  "empresa": "FERBASA",
+  "cnpj": "15.141.799/0001-03",
+  "cd_cvm": "3069",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "GGBR3",
+  "empresa": "GERDAU S.A.",
+  "cnpj": "33.611.500/0001-19",
+  "cd_cvm": "3980",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "GGBR4",
+  "empresa": "GERDAU S.A.",
+  "cnpj": "33.611.500/0001-19",
+  "cd_cvm": "3980",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "GOAU3",
+  "empresa": "METALÚRGICA GERDAU",
+  "cnpj": "92.690.783/0001-09",
+  "cd_cvm": "8656",
+  "setor_cvm": "Emp. Adm. Part. - Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "GOAU4",
+  "empresa": "METALÚRGICA GERDAU",
+  "cnpj": "92.690.783/0001-09",
+  "cd_cvm": "8656",
+  "setor_cvm": "Emp. Adm. Part. - Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "HETA3",
+  "empresa": "HERCULES S/A",
+  "cnpj": "92.749.225/0001-63",
+  "cd_cvm": "6629",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "HETA4",
+  "empresa": "HERCULES S/A",
+  "cnpj": "92.749.225/0001-63",
+  "cd_cvm": "6629",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "KEPL3",
+  "empresa": "KEPLER WEBER SA",
+  "cnpj": "91.983.056/0001-69",
+  "cd_cvm": "7870",
+  "setor_cvm": "Emp. Adm. Part. - Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MGEL3",
+  "empresa": "MANGELS",
+  "cnpj": "61.065.298/0001-02",
+  "cd_cvm": "8397",
+  "setor_cvm": "Emp. Adm. Part. - Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MGEL4",
+  "empresa": "MANGELS",
+  "cnpj": "61.065.298/0001-02",
+  "cd_cvm": "8397",
+  "setor_cvm": "Emp. Adm. Part. - Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MTSA3",
+  "empresa": "METISA",
+  "cnpj": "86.375.425/0001-09",
+  "cd_cvm": "8753",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MTSA4",
+  "empresa": "METISA",
+  "cnpj": "86.375.425/0001-09",
+  "cd_cvm": "8753",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MWET3",
+  "empresa": "WETZEL S.A.",
+  "cnpj": "84.683.671/0001-94",
+  "cd_cvm": "11991",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MWET4",
+  "empresa": "WETZEL S.A.",
+  "cnpj": "84.683.671/0001-94",
+  "cd_cvm": "11991",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "PATI3",
+  "empresa": "PANATLANTICA",
+  "cnpj": "92.693.019/0001-89",
+  "cd_cvm": "94",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "PATI4",
+  "empresa": "PANATLANTICA",
+  "cnpj": "92.693.019/0001-89",
+  "cd_cvm": "94",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SHUL3",
+  "empresa": "SCHULZ",
+  "cnpj": "84.693.183/0001-68",
+  "cd_cvm": "14664",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SHUL4",
+  "empresa": "SCHULZ",
+  "cnpj": "84.693.183/0001-68",
+  "cd_cvm": "14664",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "TUPY3",
+  "empresa": "TUPY",
+  "cnpj": "84.683.374/0001-49",
+  "cd_cvm": "6343",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "USIM3",
+  "empresa": "USIMINAS",
+  "cnpj": "60.894.730/0001-05",
+  "cd_cvm": "14320",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "USIM5",
+  "empresa": "USIMINAS",
+  "cnpj": "60.894.730/0001-05",
+  "cd_cvm": "14320",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "USIM6",
+  "empresa": "USIMINAS",
+  "cnpj": "60.894.730/0001-05",
+  "cd_cvm": "14320",
+  "setor_cvm": "Metalurgia e Siderurgia",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "VALE3",
+  "empresa": "VALE",
+  "cnpj": "33.592.510/0001-54",
+  "cd_cvm": "4170",
+  "setor_cvm": "Extração Mineral",
+  "setor": "Mineração e siderurgia",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "KLBN11",
+  "empresa": "KLABIN",
+  "cnpj": "89.637.490/0001-45",
+  "cd_cvm": "12653",
+  "setor_cvm": "Papel e Celulose",
+  "setor": "Papel e celulose",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "KLBN3",
+  "empresa": "Klabin",
+  "setor": "Papel e celulose",
+  "manual": true
+ },
+ {
+  "ticker": "KLBN4",
+  "empresa": "Klabin",
+  "setor": "Papel e celulose",
+  "manual": true
+ },
+ {
+  "ticker": "MSPA3",
+  "empresa": "MELHORAMENTOS",
+  "cnpj": "60.730.348/0001-66",
+  "cd_cvm": "3654",
+  "setor_cvm": "Papel e Celulose",
+  "setor": "Papel e celulose",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "MSPA4",
+  "empresa": "MELHORAMENTOS",
+  "cnpj": "60.730.348/0001-66",
+  "cd_cvm": "3654",
+  "setor_cvm": "Papel e Celulose",
+  "setor": "Papel e celulose",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "NEMO3",
+  "empresa": "SUZANO HOLDING S.A.",
+  "cnpj": "60.651.809/0001-05",
+  "cd_cvm": "9067",
+  "setor_cvm": "Emp. Adm. Part. - Papel e Celulose",
+  "setor": "Papel e celulose",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "NEMO5",
+  "empresa": "SUZANO HOLDING S.A.",
+  "cnpj": "60.651.809/0001-05",
+  "cd_cvm": "9067",
+  "setor_cvm": "Emp. Adm. Part. - Papel e Celulose",
+  "setor": "Papel e celulose",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "NEMO6",
+  "empresa": "SUZANO HOLDING S.A.",
+  "cnpj": "60.651.809/0001-05",
+  "cd_cvm": "9067",
+  "setor_cvm": "Emp. Adm. Part. - Papel e Celulose",
+  "setor": "Papel e celulose",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SUZB3",
+  "empresa": "SUZANO PAPEL E CELULOSE SA",
+  "cnpj": "16.404.287/0001-55",
+  "cd_cvm": "13986",
+  "setor_cvm": "Papel e Celulose",
+  "setor": "Papel e celulose",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "AZTE3",
+  "empresa": "AZEVEDO & TRAVASSOS ENERGIA S.A.",
+  "cnpj": "52.017.473/0001-03",
+  "cd_cvm": "27626",
+  "setor_cvm": "Petróleo e Gás",
+  "setor": "Petróleo",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BRAV3",
+  "empresa": "BRAVA ENERGIA S.A.",
+  "cnpj": "12.091.809/0001-55",
+  "cd_cvm": "25291",
+  "setor_cvm": "Petróleo e Gás",
+  "setor": "Petróleo",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "OPCT3",
+  "empresa": "OCEANPACT SERVIÇOS MARÍTIMOS S.A.",
+  "cnpj": "09.114.805/0001-30",
+  "cd_cvm": "25534",
+  "setor_cvm": "Petróleo e Gás",
+  "setor": "Petróleo",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "PETR3",
+  "empresa": "PETROBRAS",
+  "cnpj": "33.000.167/0001-01",
+  "cd_cvm": "9512",
+  "setor_cvm": "Petróleo e Gás",
+  "setor": "Petróleo",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "PETR4",
+  "empresa": "PETROBRAS",
+  "cnpj": "33.000.167/0001-01",
+  "cd_cvm": "9512",
+  "setor_cvm": "Petróleo e Gás",
+  "setor": "Petróleo",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "PRIO3",
+  "empresa": "PETRO RIO S.A.",
+  "cnpj": "10.629.105/0001-68",
+  "cd_cvm": "22187",
+  "setor_cvm": "Petróleo e Gás",
+  "setor": "Petróleo",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "RECV3",
+  "empresa": "PETRORECÔNCAVO S.A.",
+  "cnpj": "03.342.704/0001-30",
+  "cd_cvm": "25780",
+  "setor_cvm": "Emp. Adm. Part. - Petróleo e Gás",
+  "setor": "Petróleo",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "UGPA3",
+  "empresa": "ULTRAPAR PARTICIPAÇÕES SA",
+  "cnpj": "33.256.439/0001-39",
+  "cd_cvm": "18465",
+  "setor_cvm": "Emp. Adm. Part. - Petróleo e Gás",
+  "setor": "Petróleo",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "VBBR3",
+  "empresa": "VIBRA ENERGIA S/A",
+  "cnpj": "34.274.233/0001-02",
+  "cd_cvm": "24295",
+  "setor_cvm": "Comércio (Atacado e Varejo)",
+  "setor": "Petróleo",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BRKM3",
+  "empresa": "BRASKEM",
+  "cnpj": "42.150.391/0001-70",
+  "cd_cvm": "4820",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BRKM5",
+  "empresa": "BRASKEM",
+  "cnpj": "42.150.391/0001-70",
+  "cd_cvm": "4820",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BRKM6",
+  "empresa": "BRASKEM",
+  "cnpj": "42.150.391/0001-70",
+  "cd_cvm": "4820",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CRPG3",
+  "empresa": "MILLENNIUM INORGANIC CHEMICALS DO BRASIL",
+  "cnpj": "15.115.504/0001-24",
+  "cd_cvm": "11398",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CRPG5",
+  "empresa": "MILLENNIUM INORGANIC CHEMICALS DO BRASIL",
+  "cnpj": "15.115.504/0001-24",
+  "cd_cvm": "11398",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CRPG6",
+  "empresa": "MILLENNIUM INORGANIC CHEMICALS DO BRASIL",
+  "cnpj": "15.115.504/0001-24",
+  "cd_cvm": "11398",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "FHER3",
+  "empresa": "FERTILIZANTES HERINGER SA",
+  "cnpj": "22.266.175/0001-88",
+  "cd_cvm": "20621",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SNSY3",
+  "empresa": "SANSUY S.A. INDÚSTRIA DE PLÁSTICOS",
+  "cnpj": "14.807.945/0001-24",
+  "cd_cvm": "12696",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SNSY5",
+  "empresa": "SANSUY S.A. INDÚSTRIA DE PLÁSTICOS",
+  "cnpj": "14.807.945/0001-24",
+  "cd_cvm": "12696",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SNSY6",
+  "empresa": "SANSUY S.A. INDÚSTRIA DE PLÁSTICOS",
+  "cnpj": "14.807.945/0001-24",
+  "cd_cvm": "12696",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "UNIP3",
+  "empresa": "UNIPAR CARBOCLORO S.A.",
+  "cnpj": "33.958.695/0001-78",
+  "cd_cvm": "11592",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "UNIP5",
+  "empresa": "UNIPAR CARBOCLORO S.A.",
+  "cnpj": "33.958.695/0001-78",
+  "cd_cvm": "11592",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "UNIP6",
+  "empresa": "UNIPAR CARBOCLORO S.A.",
+  "cnpj": "33.958.695/0001-78",
+  "cd_cvm": "11592",
+  "setor_cvm": "Petroquímicos e Borracha",
+  "setor": "Química",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CASN3",
+  "empresa": "CASAN",
+  "cnpj": "82.508.433/0001-17",
+  "cd_cvm": "16861",
+  "setor_cvm": "Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CASN4",
+  "empresa": "CASAN",
+  "cnpj": "82.508.433/0001-17",
+  "cd_cvm": "16861",
+  "setor_cvm": "Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CEGR3",
+  "empresa": "CEG",
+  "cnpj": "33.938.119/0001-69",
+  "cd_cvm": "16616",
+  "setor_cvm": "Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CGAS3",
+  "empresa": "COMPANHIA DE GÁS DE SÃO PAULO - COMGÁS",
+  "cnpj": "61.856.571/0001-17",
+  "cd_cvm": "15636",
+  "setor_cvm": "Emp. Adm. Part. - Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CGAS5",
+  "empresa": "COMPANHIA DE GÁS DE SÃO PAULO - COMGÁS",
+  "cnpj": "61.856.571/0001-17",
+  "cd_cvm": "15636",
+  "setor_cvm": "Emp. Adm. Part. - Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CSMG3",
+  "empresa": "COPASA MG",
+  "cnpj": "17.281.106/0001-03",
+  "cd_cvm": "19445",
+  "setor_cvm": "Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "ORVR3",
+  "empresa": "ORIZON VALORIZAÇÃO DE RESÍDUOS S.A.",
+  "cnpj": "11.421.994/0001-36",
+  "cd_cvm": "25550",
+  "setor_cvm": "Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "PASS3",
+  "empresa": "COMPASS GÁS E ENERGIA S.A.",
+  "cnpj": "21.389.501/0001-81",
+  "cd_cvm": "25127",
+  "setor_cvm": "Emp. Adm. Part. - Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SAPR11",
+  "empresa": "SANEPAR",
+  "cnpj": "76.484.013/0001-45",
+  "cd_cvm": "18627",
+  "setor_cvm": "Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SAPR3",
+  "empresa": "SANEPAR",
+  "cnpj": "76.484.013/0001-45",
+  "cd_cvm": "18627",
+  "setor_cvm": "Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SAPR4",
+  "empresa": "SANEPAR",
+  "cnpj": "76.484.013/0001-45",
+  "cd_cvm": "18627",
+  "setor_cvm": "Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "SBSP3",
+  "empresa": "SABESP",
+  "cnpj": "43.776.517/0001-80",
+  "cd_cvm": "14443",
+  "setor_cvm": "Saneamento, Serv. Água e Gás",
+  "setor": "Saneamento",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "BBSE3",
+  "empresa": "BB SEGURIDADE PARTICIPAÇÕES S.A.",
+  "cnpj": "17.344.597/0001-94",
+  "cd_cvm": "23159",
+  "setor_cvm": "Emp. Adm. Part. - Seguradoras e Corretoras",
+  "setor": "Seguros",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "CXSE3",
+  "empresa": "CAIXA SEGURIDADE PARTICIPAÇÕES S.A.",
+  "cnpj": "22.543.331/0001-00",
+  "cd_cvm": "23795",
+  "setor_cvm": "Emp. Adm. Part. - Seguradoras e Corretoras",
+  "setor": "Seguros",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "IRBR3",
+  "empresa": "IRB - BRASIL RESSEGUROS S.A.",
+  "cnpj": "33.376.989/0001-91",
+  "cd_cvm": "24180",
+  "setor_cvm": "Seguradoras e Corretoras",
+  "setor": "Seguros",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "PSSA3",
+  "empresa": "PORTO SEGURO SA",
+  "cnpj": "02.149.205/0001-69",
+  "cd_cvm": "16659",
+  "setor_cvm": "Seguradoras e Corretoras",
+  "setor": "Seguros",
+  "situacao": "FASE OPERACIONAL"
+ },
+ {
+  "ticker": "WIZC3",
+  "empresa": "WIZ CO PARTICIPAÇÕES E CORRETAGEM DE SEGUROS S.A.",
+  "cnpj": "42.278.473/0001-03",
+  "cd_cvm": "23590",
+  "setor_cvm": "Seguradoras e Corretoras",
+  "setor": "Seguros",
+  "situacao": "FASE OPERACIONAL"
+ }
+]
